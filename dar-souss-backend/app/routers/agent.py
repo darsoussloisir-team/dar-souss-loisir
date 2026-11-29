@@ -146,8 +146,9 @@ async def agent_chat(payload: ChatRequest = Body(...)):
                     "Content-Type": "application/json",
                 },
                 json={
-                    "model": "openai/gpt-oss-20b",  # free, very fast
-                    "max_tokens": 512,
+                    "model": "openai/gpt-oss-20b",
+                    "max_tokens": 1024,          # was 512: reasoning models can use it all "thinking"
+                    "reasoning_effort": "low",   # faster, leaves room for the visible answer
                     "temperature": 0.4,
                     "messages": [
                         {"role": "system", "content": build_system_prompt()},
@@ -155,22 +156,35 @@ async def agent_chat(payload: ChatRequest = Body(...)):
                     ],
                 },
             )
-
-        if response.status_code != 200:
-            logger.error("Groq API error %s: %s", response.status_code, response.text)
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="The assistant is temporarily unavailable. Please contact us directly.",
-            )
-
-        data = response.json()
-        reply = data["choices"][0]["message"]["content"]
-
     except httpx.TimeoutException:
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="The assistant took too long to respond. Please try again.",
         )
+    except httpx.RequestError as exc:
+        # DNS problem, no internet, firewall, connection refused...
+        logger.error("Could not reach Groq: %r", exc)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The assistant is temporarily unavailable. Please contact us on WhatsApp.",
+        )
+
+    if response.status_code != 200:
+        # Groq's own message (bad key, rate limit, wrong model...) goes to YOUR logs, not to visitors
+        logger.error("Groq API error %s: %s", response.status_code, response.text)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The assistant is temporarily unavailable. Please contact us on WhatsApp.",
+        )
+
+    try:
+        reply = (response.json()["choices"][0]["message"].get("content") or "").strip()
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        logger.error("Unexpected Groq response: %r | %s", exc, response.text[:500])
+        reply = ""
+
+    if not reply:
+        reply = "Sorry, I could not answer that. Please contact us on WhatsApp at +212 615 726 781."
 
     append_to_log(payload.session_id, payload.messages, reply)
     return {"reply": reply}

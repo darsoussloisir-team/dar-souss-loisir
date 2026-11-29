@@ -11,6 +11,7 @@ import Contact from './pages/Contact'
 import Gallery from './pages/Gallery'
 import ExperiencesIndex from './pages/ExperiencesIndex'
 import ExperienceDetail from './pages/Experiences/ExperienceDetail'
+import LocalizedSite from './pages/LocalizedSite'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -22,18 +23,30 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Routes>
+        <Route path="/fr/*" element={<LocalizedSite lang="fr" />} />
+        <Route path="/de/*" element={<LocalizedSite lang="de" />} />
+        <Route path="/*" element={<EnglishSite />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
+function EnglishSite() {
+  return (
+    <>
       <Navbar />
       <Routes>
-        <Route path="/"                        element={<Home />} />
-        <Route path="/about"                   element={<About />} />
-        <Route path="/experiences"             element={<ExperiencesIndex />} />
-        <Route path="/experiences/:packageId"  element={<ExperienceDetail />} />
-        <Route path="/gallery"                 element={<Gallery />} />
-        <Route path="/contact"                 element={<Contact />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/experiences" element={<ExperiencesIndex />} />
+        <Route path="/experiences/:packageId" element={<ExperienceDetail />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
       <WhatsAppButton />
       <ChatWidget />
-    </BrowserRouter>
+    </>
   )
 }

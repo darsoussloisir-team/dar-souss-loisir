@@ -80,6 +80,12 @@ export default function Navbar() {
           </NavLink>
         </nav>
 
+        <div className="navbar__languages" aria-label="Language selection">
+          <span>EN</span>
+          <Link to="/fr/">FR</Link>
+          <Link to="/de/">DE</Link>
+        </div>
+
         <Link to="/experiences" className="navbar__book-btn">Book Now</Link>
 
         <button className="navbar__burger" onClick={() => setMenuOpen(v => !v)} aria-label="Menu">
@@ -99,6 +105,7 @@ export default function Navbar() {
         ))}
         <Link to="/gallery"     className="navbar__mobile-link">Gallery</Link>
         <Link to="/contact"     className="navbar__mobile-link">Contact</Link>
+        <div className="navbar__mobile-languages"><span>Language:</span> <Link to="/">EN</Link> · <Link to="/fr/">FR</Link> · <Link to="/de/">DE</Link></div>
         <Link to="/experiences" className="btn-primary" style={{ margin: '1rem 1.5rem' }}>
           <span>Book an Experience</span>
         </Link>
