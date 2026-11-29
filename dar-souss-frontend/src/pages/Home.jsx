@@ -110,7 +110,7 @@ function PackagesPreview({ onBook }) {
         <div className="packages-preview__header fade-up" ref={ref}>
           <span className="section-label">Our Experiences</span>
           <div className="divider-line" />
-          <h2>Three ways to live<br /><em>the nomadic life</em></h2>
+          <h2>Four ways to live<br /><em>the nomadic life</em></h2>
         </div>
         <div className="pkg-grid">
           {PACKAGES.map((pkg, i) => <PkgCard key={pkg.id} pkg={pkg} delay={i} onBook={onBook} />)}
