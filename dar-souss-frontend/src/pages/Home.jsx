@@ -63,8 +63,8 @@ function Hero({ onBook }) {
         <div className="hero__meta">
           <span className="hero__line" /><span className="hero__meta-text">Agadir, Morocco — Since 2005</span><span className="hero__line" />
         </div>
-        <h1 className="hero__title">Where the Desert<br /><em>Meets the Sea</em></h1>
-        <p className="hero__sub">Two hours of nomadic life. One camel, one horizon,<br />one memory that outlasts every other souvenir.</p>
+        <h1 className="hero__title">Camel Rides in<br /><em>Agadir, Morocco</em></h1>
+        <p className="hero__sub">A guided camel ride and a taste of nomadic life.<br />One memory that outlasts every other souvenir.</p>
         <div className="hero__actions">
           <button className="btn-primary" onClick={() => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' })}>
             <span>Discover Our Experiences</span>
@@ -92,7 +92,7 @@ function TrustStrip() {
   return (
     <div id="trust" className="trust fade-up" ref={ref}>
       <div className="container trust__inner">
-        {['One tourist per camel — no exceptions', 'Hotel pickup included from Agadir', 'No shopping stops or hidden agendas', `Family-run for ${YEARS_OF_EXPERIENCE} years`].map(t => (
+        {['One camel per adult', 'Hotel pickup from Agadir city centre and coast', 'No shopping stops or hidden agendas', `Family-run for ${YEARS_OF_EXPERIENCE} years`].map(t => (
           <div key={t} className="trust__item">
             <span className="trust__dot" />{t}
           </div>

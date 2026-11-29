@@ -19,7 +19,7 @@ export default function ExperiencesIndex() {
           <span className="section-label page-hero__label">What We Offer</span>
           <div className="divider-line" />
           <h1 className="page-hero__title">Our Experiences</h1>
-          <p className="page-hero__sub">Three ways to experience the Souss landscape. All include hotel pickup, a professional guide, and one camel per guest.</p>
+          <p className="page-hero__sub">Four ways to experience the Souss countryside near Agadir. All include a professional guide and one camel per adult. Hotel pickup covers Agadir city centre and coast hotels; for the cruise excursion, the port transfer is arranged separately.</p>
         </div>
       </section>
 
@@ -116,7 +116,7 @@ function NoticeSection() {
             </div>
             <div className="exp-notice__block">
               <h4>Children</h4>
-              <p>Children under 12 share a camel with a parent for their safety. Infants ride with a parent at no charge. Children are welcome on all our experiences.</p>
+              <p>Children under 12 share a camel with a parent for their safety; please tell us your children's ages when you book. Infants ride with a parent at no charge. Children are welcome on all our experiences.</p>
             </div>
           </div>
         </div>

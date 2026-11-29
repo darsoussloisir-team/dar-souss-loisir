@@ -42,13 +42,21 @@ for (const [page, langs] of Object.entries(ROUTES)) {
   }
 }
 
-// English pages that are not translated still belong in the sitemap
-const extra = ['/about', '/experiences', '/experiences/couscous', '/gallery']
+// English pages that have no translation: still write a real HTML file for each,
+// so they open directly (and for Google) even without a server rewrite rule.
+const extra = ['/about', '/experiences', '/experiences/sunset', '/experiences/bbq', '/experiences/couscous', '/experiences/cruise', '/gallery']
+const translatedEn = new Set(urls.filter(u => u.lang === 'en').map(u => u.path))
+for (const p of extra) {
+  if (translatedEn.has(p)) continue
+  const html = template.replace('</head>', `    <link rel="canonical" href="${abs(p)}" />\n  </head>`)
+  mkdirSync(join(dist, p.replace(/^\//, '')), { recursive: true })
+  writeFileSync(join(dist, p.replace(/^\//, ''), 'index.html'), html)
+}
 const sm = []
 for (const { page, lang, path } of urls) {
   const links = Object.entries(ROUTES[page]).map(([l, p]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(p)}"/>`).join('\n')
   sm.push(`  <url>\n    <loc>${abs(path)}</loc>\n${links}\n  </url>`)
 }
-for (const p of extra) sm.push(`  <url>\n    <loc>${abs(p)}</loc>\n  </url>`)
+for (const p of extra.filter(p => !translatedEn.has(p))) sm.push(`  <url>\n    <loc>${abs(p)}</loc>\n  </url>`)
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.join('\n')}\n</urlset>\n`)
 console.log(`postbuild: ${urls.length} pages + sitemap.xml written`)

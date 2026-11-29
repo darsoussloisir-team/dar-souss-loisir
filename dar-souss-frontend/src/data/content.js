@@ -51,7 +51,7 @@ export const PACKAGES = [
     includes: [
       'Hotel pickup & drop-off (Agadir city centre and coast only)',
       'Professional camel guide throughout',
-      'One camel per guest — no exceptions',
+      'One camel per adult (children under 12 share with a parent)',
       'Crossing of Aghroud Bensergao village',
       'Eucalyptus forest trail',
       'Souss Massa River mouth stop — flamingo spotting',
@@ -161,8 +161,8 @@ export const PACKAGES = [
   {
   id: 'cruise',
   name: 'Cruise Ship Shore Excursion',
-  tagline: 'Timed to your port call, guaranteed back to ship',
-  shortDesc: 'A flexible camel excursion built around cruise arrival times, with traditional nomad dress for photos and a meal at the ranch — designed so you\'re back at the port with time to spare.',
+  tagline: 'Planned around your ship\'s schedule, with a time margin',
+  shortDesc: 'A flexible camel excursion built around cruise arrival times, with traditional nomad dress for photos and a meal at the ranch — planned with a time margin around your ship\'s departure.',
   duration: '~2 hours',
   time: 'Flexible daytime departures, scheduled around your ship\'s port call',
   maxGuests: 12,
@@ -170,13 +170,13 @@ export const PACKAGES = [
   heroImage: image25,
   cardImage: image25,
   includes: [
-    'Hotel/port-area coordination timed to your ship\'s schedule',
+    'Timing planned around your ship\'s schedule',
     'Professional camel guide throughout',
-    'One camel per guest',
+    'One camel per adult (children under 12 share with a parent)',
     'Traditional nomad costume — borrowed for photos (tunic & headscarf)',
     'Coffee, tea & snacks',
     'A meal at the ranch',
-    'Back-to-ship guarantee — we plan around your departure time',
+    'We plan around your ship\'s departure time (port formalities and traffic are outside our control)',
   ],
   excludes: [
     'Port-to-ranch transfer (arranged on request — flat rate paid on arrival, not commissioned)',
