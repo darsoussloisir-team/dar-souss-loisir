@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Phone, Mail, MapPin, CheckCircle, Clock } from 'lucide-react'
 import { submitContact } from '../services/api'
+import { OWNER_EMAIL, mailtoUrl, whatsappUrl as buildWhatsapp } from '../utils/ownerMail'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import './Contact.css'
 import image18 from '../assets/images/GroupClients.webp'
@@ -55,11 +56,11 @@ function ContactInfo() {
             <span className="contact-info__detail-value">+212 615 726 781</span>
           </div>
         </a>
-        <a href="mailto:contact.darsoussloisir@gmail.com" className="contact-info__detail">
+        <a href={`mailto:${OWNER_EMAIL}`} className="contact-info__detail">
           <div className="contact-info__icon"><Mail size={15} /></div>
           <div>
             <span className="contact-info__detail-label">Email</span>
-            <span className="contact-info__detail-value">contact.darsoussloisir@gmail.com</span>
+            <span className="contact-info__detail-value">{OWNER_EMAIL}</span>
           </div>
         </a>
         <div className="contact-info__detail">
@@ -94,20 +95,35 @@ function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
   const [whatsappUrl, setWhatsappUrl] = useState('')
+  const [mailLink, setMailLink] = useState('')
   const ref = useScrollReveal()
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm()
 
   const onSubmit = async (data) => {
     setServerError('')
+    let waUrl = ''
     try {
-      const res = await submitContact(data)
-      setWhatsappUrl(res.whatsapp_url)
-      setSubmitted(true)
+      const res = await submitContact(data)   // best-effort copy saved in the database
+      waUrl = res?.whatsapp_url || ''
     } catch (err) {
-      const msg = err?.response?.data?.detail
-      setServerError(typeof msg === 'string' ? msg : 'Something went wrong. Please try again or reach us on WhatsApp.')
+      const status = err?.response?.status
+      if (status >= 400 && status < 500) {
+        const msg = err?.response?.data?.detail
+        setServerError(typeof msg === 'string' ? msg : 'Please check your details and try again.')
+        return
+      }
+      // backend asleep or unreachable: the message still goes by email
     }
+    const url = mailtoUrl(`Website message from ${data.name}`, [
+      'Hello Dar Souss Loisir,', '',
+      data.message, '',
+      `Name: ${data.name}`, `Email: ${data.email}`, data.phone ? `Phone / WhatsApp: ${data.phone}` : '',
+    ])
+    setMailLink(url)
+    setWhatsappUrl(waUrl || buildWhatsapp(`Hello, I am ${data.name}. ${data.message}`))
+    setSubmitted(true)
+    window.location.href = url
   }
 
   return (
@@ -152,8 +168,9 @@ function ContactForm() {
       ) : (
         <div className="contact-success">
           <CheckCircle size={44} strokeWidth={1.5} color="var(--green-deep)" />
-          <h3>Message Received</h3>
-          <p>Thank you for reaching out. We will reply to your email within a few hours. For a faster response, continue the conversation on WhatsApp.</p>
+          <h3>Almost done</h3>
+          <p>Your email app should open with your message ready. Please press <strong>Send</strong> to finish. No email app? Write to <strong>{OWNER_EMAIL}</strong> or continue on WhatsApp.</p>
+          <a href={mailLink} className="btn-primary">Open email again</a>
           <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-whatsapp">Continue on WhatsApp</a>
         </div>
       )}

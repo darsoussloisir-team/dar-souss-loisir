@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PACKAGES } from '../../data/content'
+import { OWNER_EMAIL } from '../../utils/ownerMail'
 import './Footer.css'
 
 export default function Footer() {
@@ -40,7 +41,7 @@ export default function Footer() {
           <div className="footer__col">
             <h4 className="footer__heading">Contact</h4>
             <ul className="footer__list">
-              <li><a href="mailto:darsouss@gmail.com">darsouss@gmail.com</a></li>
+              <li><a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a></li>
               <li><a href="tel:+212615726781">+212 615 726 781</a></li>
               <li>Aghroud Village, Agadir, Morocco</li>
               <li>Daily departures 6:30 pm &amp; 7:00 pm</li>

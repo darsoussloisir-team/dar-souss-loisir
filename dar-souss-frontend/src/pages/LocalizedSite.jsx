@@ -4,6 +4,7 @@ import { Check, ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { LOCALIZED_CONTENT } from '../data/localizedContent'
 import { submitContact } from '../services/api'
 import { ROUTES, SEO, SITE_URL } from '../data/seo'
+import { OWNER_EMAIL, mailtoUrl, whatsappUrl as buildWhatsapp } from '../utils/ownerMail'
 import './LocalizedSite.css'
 
 const pageMap = { fr: Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [k, v.fr])), de: Object.fromEntries(Object.entries(ROUTES).map(([k, v]) => [k, v.de])) }
@@ -82,7 +83,7 @@ function LocalizedHeader({ lang, page, t }) {
 }
 
 function LocalizedFooter({ lang, t }) {
-  return <footer className="localized-footer"><div><strong>Dar Souss Loisir</strong><p>{lang === 'fr' ? 'Balades authentiques à dos de dromadaire à Agadir.' : 'Authentische Kameltouren in Agadir.'}</p></div><div><a href="tel:+212615726781"><Phone size={14} /> +212 615 726 781</a><a href="mailto:contact.darsoussloisir@gmail.com"><Mail size={14} /> contact.darsoussloisir@gmail.com</a><span><MapPin size={14} /> {t.contact.location}</span></div></footer>
+  return <footer className="localized-footer"><div><strong>Dar Souss Loisir</strong><p>{lang === 'fr' ? 'Balades authentiques à dos de dromadaire à Agadir.' : 'Authentische Kameltouren in Agadir.'}</p></div><div><a href="tel:+212615726781"><Phone size={14} /> +212 615 726 781</a><a href={`mailto:${OWNER_EMAIL}`}><Mail size={14} /> {OWNER_EMAIL}</a><span><MapPin size={14} /> {t.contact.location}</span></div></footer>
 }
 
 function Hero({ t, page, lang }) {
@@ -104,9 +105,25 @@ function FaqPage({ t, lang }) {
 }
 
 function ContactPage({ t, lang }) {
-  const [sent, setSent] = useState(false); const [error, setError] = useState(''); const [busy, setBusy] = useState(false)
-  const submit = async event => { event.preventDefault(); setBusy(true); setError(''); const form = new FormData(event.currentTarget); try { const result = await submitContact(Object.fromEntries(form.entries())); if (result?.whatsapp_url) window.open(result.whatsapp_url, '_blank', 'noopener,noreferrer'); setSent(true) } catch { setError(lang === 'fr' ? 'La demande n’a pas pu être envoyée. Écrivez-nous sur WhatsApp.' : 'Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns bitte über WhatsApp.'); } finally { setBusy(false) } }
-  return <><Hero t={t} lang={lang} page="contact" /><section className="localized-section"><div className="localized-shell localized-contact"><div className="localized-contact__info"><h2>{t.contact.title}</h2><p>{t.contact.intro}</p><a className="localized-button" href="https://wa.me/212615726781">{t.contact.whatsapp}</a><div className="localized-contact__details"><span><Phone size={16} />{t.contact.phoneLabel}: +212 615 726 781</span><span><Mail size={16} />{t.contact.emailLabel}: contact.darsoussloisir@gmail.com</span><span><MapPin size={16} />{t.contact.locationLabel}: {t.contact.location}</span></div></div><div className="localized-form"><h2>{t.contact.formTitle}</h2>{sent ? <div className="localized-success"><Check size={25} /><p>{lang === 'fr' ? 'Merci. Votre demande a bien été reçue.' : 'Vielen Dank. Ihre Anfrage wurde erhalten.'}</p></div> : <form onSubmit={submit}><label>{t.contact.name}<input name="name" required minLength="2" /></label><label>{t.contact.email}<input name="email" type="email" required /></label><label>{t.contact.phone}<input name="phone" type="tel" /></label><label>{t.contact.message}<textarea name="message" required minLength="10" rows="6" /></label>{error && <p className="localized-error">{error}</p>}<button className="localized-button" disabled={busy}>{busy ? '…' : t.contact.send}</button></form>}</div></div></section></>
+  const [sent, setSent] = useState(false); const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [mailLink, setMailLink] = useState(''); const [waLink, setWaLink] = useState('')
+  const submit = async event => {
+    event.preventDefault(); setBusy(true); setError('')
+    const values = Object.fromEntries(new FormData(event.currentTarget).entries())
+    try { await submitContact(values) } catch (err) {   // best-effort copy saved in the database
+      const status = err?.response?.status
+      if (status >= 400 && status < 500) {
+        setError(lang === 'fr' ? 'Vérifiez vos informations puis réessayez.' : 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.')
+        setBusy(false); return
+      }
+    }
+    const url = mailtoUrl(`Website message (${lang.toUpperCase()}) from ${values.name}`, [
+      'Hello Dar Souss Loisir,', '', values.message, '',
+      `Name: ${values.name}`, `Email: ${values.email}`, values.phone ? `Phone / WhatsApp: ${values.phone}` : '',
+    ])
+    setMailLink(url); setWaLink(buildWhatsapp(`${values.message} (${values.name})`)); setSent(true); setBusy(false)
+    window.location.href = url
+  }
+  return <><Hero t={t} lang={lang} page="contact" /><section className="localized-section"><div className="localized-shell localized-contact"><div className="localized-contact__info"><h2>{t.contact.title}</h2><p>{t.contact.intro}</p><a className="localized-button" href="https://wa.me/212615726781">{t.contact.whatsapp}</a><div className="localized-contact__details"><span><Phone size={16} />{t.contact.phoneLabel}: +212 615 726 781</span><span><Mail size={16} />{t.contact.emailLabel}: <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a></span><span><MapPin size={16} />{t.contact.locationLabel}: {t.contact.location}</span></div></div><div className="localized-form"><h2>{t.contact.formTitle}</h2>{sent ? <div className="localized-success"><Check size={25} /><p>{lang === 'fr' ? 'Dernière étape : votre application e-mail devrait s’ouvrir avec le message prêt à envoyer. Appuyez sur « Envoyer » pour terminer. Pas d’application e-mail ? Écrivez-nous à ' : 'Letzter Schritt: Ihre E-Mail-App sollte sich mit der fertigen Nachricht öffnen. Tippen Sie auf „Senden“, um abzuschließen. Keine E-Mail-App? Schreiben Sie an '}<strong>{OWNER_EMAIL}</strong>{lang === 'fr' ? ' ou sur WhatsApp.' : ' oder per WhatsApp.'}</p><a className="localized-button" href={mailLink}>{lang === 'fr' ? 'Ouvrir l’e-mail' : 'E-Mail öffnen'}</a> <a className="localized-button" href={waLink} target="_blank" rel="noreferrer">WhatsApp</a></div> : <form onSubmit={submit}><label>{t.contact.name}<input name="name" required minLength="2" /></label><label>{t.contact.email}<input name="email" type="email" required /></label><label>{t.contact.phone}<input name="phone" type="tel" /></label><label>{t.contact.message}<textarea name="message" required minLength="10" rows="6" /></label>{error && <p className="localized-error">{error}</p>}<button className="localized-button" disabled={busy}>{busy ? '…' : t.contact.send}</button></form>}</div></div></section></>
 }
 
 function Cta({ t, lang, label }) { return <section className="localized-cta"><div><h2>{t.home.ctaTitle}</h2><p>{t.home.ctaText}</p></div><Link className="localized-button" to={pageMap[lang].contact}>{label || t.home.primary}</Link></section> }

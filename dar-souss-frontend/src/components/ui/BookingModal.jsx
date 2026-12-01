@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { X, CheckCircle } from 'lucide-react'
 import { submitBooking } from '../../services/api'
+import { OWNER_EMAIL, mailtoUrl, whatsappUrl as buildWhatsapp } from '../../utils/ownerMail'
 import './BookingModal.css'
 
 export default function BookingModal({ pkg, onClose }) {
   const [step, setStep] = useState('form')
   const [serverError, setServerError] = useState('')
   const [whatsappUrl, setWhatsappUrl] = useState('')
+  const [mailLink, setMailLink] = useState('')
   const [totalPrice, setTotalPrice] = useState(pkg.prices.adult)
 
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
@@ -32,28 +34,39 @@ export default function BookingModal({ pkg, onClose }) {
 
   const onSubmit = async (data) => {
     setServerError('')
+    const payload = { ...data, package: pkg.id, adults: parseInt(data.adults), children: parseInt(data.children), infants: parseInt(data.infants) }
+    let waUrl = ''
     try {
-      const res = await submitBooking({ ...data, package: pkg.id, adults: parseInt(data.adults), children: parseInt(data.children), infants: parseInt(data.infants) })
-      setWhatsappUrl(res.whatsapp_url)
-      setStep('success')
+      const res = await submitBooking(payload)   // best-effort copy saved in the database
+      waUrl = res?.whatsapp_url || ''
     } catch (err) {
-  const detail = err?.response?.data?.detail
-
-  if (Array.isArray(detail)) {
-    const messages = detail.map(error => {
-      const field = error.loc?.[error.loc.length - 1] || 'field'
-      return `${field}: ${error.msg}`
-    })
-
-    setServerError(messages.join(' | '))
-  } else {
-    setServerError(
-      typeof detail === 'string'
-        ? detail
-        : 'Something went wrong. Please try again.'
-    )
-  }
-}
+      const status = err?.response?.status
+      if (status >= 400 && status < 500) {
+        const detail = err?.response?.data?.detail
+        if (Array.isArray(detail)) {
+          setServerError(detail.map(e => `${e.loc?.[e.loc.length - 1] || 'field'}: ${e.msg}`).join(' | '))
+        } else {
+          setServerError(typeof detail === 'string' ? detail : 'Please check your details and try again.')
+        }
+        return
+      }
+      // backend asleep or unreachable: the booking request still goes by email / WhatsApp
+    }
+    const lines = [
+      'Hello Dar Souss Loisir,', '',
+      'I would like to book the following experience:', '',
+      `Experience: ${pkg.name}`,
+      `Date: ${data.date}`,
+      `Adults: ${payload.adults}   Children: ${payload.children}   Infants: ${payload.infants}`,
+      `Estimated total: EUR ${totalPrice}`,
+      data.special_notes ? `Notes: ${data.special_notes}` : '', '',
+      `Name: ${data.name}`, `Email: ${data.email}`, data.phone ? `Phone / WhatsApp: ${data.phone}` : '',
+    ]
+    const url = mailtoUrl(`Booking request: ${pkg.name} on ${data.date} - ${data.name}`, lines)
+    setMailLink(url)
+    setWhatsappUrl(waUrl || buildWhatsapp(lines.join('\n')))
+    setStep('success')
+    window.location.href = url   // opens the visitor's email app with everything filled in
   }
 
   return (
@@ -126,14 +139,15 @@ export default function BookingModal({ pkg, onClose }) {
             <button type="submit" className="btn-primary bm__submit" disabled={isSubmitting}>
               <span>{isSubmitting ? 'Sending...' : 'Confirm Booking Request'}</span>
             </button>
-            <p className="bm__disclaimer">We will confirm your reservation by email within a few hours.</p>
+            <p className="bm__disclaimer">When you press the button, your email app opens with your request already written. You decide whether to send it.</p>
           </form>
         ) : (
           <div className="bm__success">
             <CheckCircle size={48} strokeWidth={1.5} color="var(--green-deep)" />
-            <h3>Booking Request Sent</h3>
-            <p>Thank you! We have received your request for <strong>{pkg.name}</strong> and will confirm by email shortly.</p>
+            <h3>One last step</h3>
+            <p>Your email app should now open with your request for <strong>{pkg.name}</strong> ready to send. Please press <strong>Send</strong> to finish. No email app? Write to <strong>{OWNER_EMAIL}</strong> or use WhatsApp.</p>
             <div className="bm__success-actions">
+              <a href={mailLink} className="btn-primary">Open email again</a>
               <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-whatsapp">Confirm on WhatsApp</a>
               <button className="btn-outline" onClick={onClose}>Close</button>
             </div>
