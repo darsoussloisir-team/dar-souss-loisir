@@ -78,7 +78,7 @@ function ContactInfo() {
           <div className="contact-info__icon"><Clock size={15} /></div>
           <div>
             <span className="contact-info__detail-label">{L('Departure Times', 'Horaires de départ', 'Abfahrtszeiten')}</span>
-            <span className="contact-info__detail-value">{L('Daily at 6:30 pm & 7:00 pm', 'Tous les jours à 18h30 et 19h00', 'Täglich um 18:30 und 19:00 Uhr')}</span>
+            <span className="contact-info__detail-value">{L('Varies by season, confirmed when you book', 'Variable selon la saison, confirmé à la réservation', 'Je nach Jahreszeit, bei der Buchung bestätigt')}</span>
           </div>
         </div>
       </div>

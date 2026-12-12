@@ -5,8 +5,8 @@ export const PACKAGE_TEXT = {
     fr: {
       name: 'Balade en dromadaire au coucher du soleil',
       tagline: 'L’expérience dans sa forme la plus pure',
-      shortDesc: 'Environ 2 heures à dos de dromadaire autour d’Agadir : village d’Aghroud, forêt d’eucalyptus et embouchure du Souss Massa, puis thé à la menthe au ranch.',
-      duration: '2 heures', time: 'Tous les jours à 18h30',
+      shortDesc: 'Une balade à dos de dromadaire autour d’Agadir : village d’Aghroud, forêt d’eucalyptus et embouchure du Souss Massa, puis thé à la menthe au ranch.',
+      duration: 'Durée confirmée à la réservation', time: 'Horaire de départ selon la saison',
       includes: [
         'Prise en charge et retour à l’hôtel (centre-ville et côte d’Agadir uniquement)',
         'Guide dromadaire professionnel pendant toute la balade',
@@ -20,7 +20,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Prise en charge au port d’Agadir pour les croisiéristes',
-        'Prise en charge à Taghazout, Tamraght, Aourir et Imiwaddar',
+        'Transport depuis Taghazout, Tamraght, Aourir et les environs (un taxi aller-retour peut être organisé pour 30 € par véhicule, payé directement au chauffeur)',
       ],
       healthNotes: [
         'Déconseillé en cas de problèmes graves de dos ou de hanche',
@@ -34,8 +34,8 @@ export const PACKAGE_TEXT = {
     de: {
       name: 'Kamelritt bei Sonnenuntergang',
       tagline: 'Das Erlebnis in seiner reinsten Form',
-      shortDesc: 'Rund 2 Stunden auf dem Dromedar rund um Agadir: durch das Dorf Aghroud, den Eukalyptuswald und bis zur Mündung des Souss Massa, danach Minztee auf der Ranch.',
-      duration: '2 Stunden', time: 'Täglich um 18:30 Uhr',
+      shortDesc: 'Ein Kamelritt rund um Agadir: durch das Dorf Aghroud, den Eukalyptuswald und bis zur Mündung des Souss Massa, danach Minztee auf der Ranch.',
+      duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrtszeit je nach Jahreszeit',
       includes: [
         'Abholung und Rückfahrt zum Hotel (nur Agadir-Zentrum und Küste)',
         'Professioneller Kamelführer während der gesamten Tour',
@@ -49,7 +49,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Abholung von Kreuzfahrtschiffen im Hafen von Agadir',
-        'Abholung in Taghazout, Tamraght, Aourir und Imiwaddar',
+        'Transport ab Taghazout, Tamraght, Aourir und Umgebung (ein Taxi hin und zurück kann für 30 € pro Fahrzeug organisiert werden, direkt beim Fahrer zu bezahlen)',
       ],
       healthNotes: [
         'Nicht empfohlen bei schweren Rücken- oder Hüftproblemen',
@@ -66,7 +66,7 @@ export const PACKAGE_TEXT = {
       name: 'Balade en dromadaire et dîner barbecue',
       tagline: 'La soirée nomade complète',
       shortDesc: 'La balade au coucher du soleil, suivie d’un dîner barbecue marocain préparé par le chef de la famille, qui cuisine depuis plus de 40 ans.',
-      duration: '3 heures', time: 'Tous les jours à 18h30',
+      duration: 'Durée confirmée à la réservation', time: 'Horaire de départ selon la saison',
       includes: [
         'Tout ce qui est inclus dans la balade au coucher du soleil',
         'Dîner barbecue complet préparé par le chef de la famille',
@@ -80,7 +80,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Prise en charge au port d’Agadir pour les croisiéristes',
-        'Prise en charge à Taghazout, Tamraght, Aourir et Imiwaddar',
+        'Transport depuis Taghazout, Tamraght, Aourir et les environs (un taxi aller-retour peut être organisé pour 30 € par véhicule, payé directement au chauffeur)',
       ],
       healthNotes: [
         'Déconseillé en cas de problèmes graves de dos ou de hanche',
@@ -95,7 +95,7 @@ export const PACKAGE_TEXT = {
       name: 'Kamelritt mit Barbecue-Abendessen',
       tagline: 'Der komplette nomadische Abend',
       shortDesc: 'Der Kamelritt bei Sonnenuntergang, danach ein marokkanisches Barbecue-Abendessen vom Familienkoch, der seit über 40 Jahren kocht.',
-      duration: '3 Stunden', time: 'Täglich um 18:30 Uhr',
+      duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrtszeit je nach Jahreszeit',
       includes: [
         'Alles aus der Sonnenuntergangstour',
         'Komplettes Barbecue-Abendessen vom Familienkoch',
@@ -109,7 +109,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Abholung von Kreuzfahrtschiffen im Hafen von Agadir',
-        'Abholung in Taghazout, Tamraght, Aourir und Imiwaddar',
+        'Transport ab Taghazout, Tamraght, Aourir und Umgebung (ein Taxi hin und zurück kann für 30 € pro Fahrzeug organisiert werden, direkt beim Fahrer zu bezahlen)',
       ],
       healthNotes: [
         'Nicht empfohlen bei schweren Rücken- oder Hüftproblemen',
@@ -126,7 +126,7 @@ export const PACKAGE_TEXT = {
       name: 'Balade en dromadaire et couscous marocain',
       tagline: 'La tradition dans l’assiette',
       shortDesc: 'La balade au coucher du soleil, puis un couscous traditionnel à l’huile d’argan, préparé par la famille et servi au ranch.',
-      duration: '3 heures', time: 'Tous les jours à 19h00',
+      duration: 'Durée confirmée à la réservation', time: 'Horaire de départ selon la saison',
       includes: [
         'Tout ce qui est inclus dans la balade au coucher du soleil',
         'Couscous marocain traditionnel à l’huile d’argan',
@@ -137,7 +137,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Prise en charge au port d’Agadir pour les croisiéristes',
-        'Prise en charge à Taghazout, Tamraght, Aourir et Imiwaddar',
+        'Transport depuis Taghazout, Tamraght, Aourir et les environs (un taxi aller-retour peut être organisé pour 30 € par véhicule, payé directement au chauffeur)',
       ],
       healthNotes: [
         'Déconseillé en cas de problèmes graves de dos ou de hanche',
@@ -152,7 +152,7 @@ export const PACKAGE_TEXT = {
       name: 'Kameltour mit marokkanischem Couscous',
       tagline: 'Tradition auf dem Teller',
       shortDesc: 'Der Kamelritt bei Sonnenuntergang, danach ein traditioneller Couscous mit Arganöl, von der Familie zubereitet und auf der Ranch serviert.',
-      duration: '3 Stunden', time: 'Täglich um 19:00 Uhr',
+      duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrtszeit je nach Jahreszeit',
       includes: [
         'Alles aus der Sonnenuntergangstour',
         'Traditioneller marokkanischer Couscous mit Arganöl',
@@ -163,7 +163,7 @@ export const PACKAGE_TEXT = {
       ],
       excludes: [
         'Abholung von Kreuzfahrtschiffen im Hafen von Agadir',
-        'Abholung in Taghazout, Tamraght, Aourir und Imiwaddar',
+        'Transport ab Taghazout, Tamraght, Aourir und Umgebung (ein Taxi hin und zurück kann für 30 € pro Fahrzeug organisiert werden, direkt beim Fahrer zu bezahlen)',
       ],
       healthNotes: [
         'Nicht empfohlen bei schweren Rücken- oder Hüftproblemen',
@@ -180,7 +180,7 @@ export const PACKAGE_TEXT = {
       name: 'Excursion de croisière : balade en dromadaire',
       tagline: 'Organisée selon l’horaire de votre navire, avec une marge de temps',
       shortDesc: 'Une excursion à dos de dromadaire pour les escales à Agadir, organisée autour de l’horaire de votre navire avec une marge de temps, avec tenue nomade pour les photos et un repas au ranch.',
-      duration: '~2 heures', time: 'Départs flexibles en journée, selon l’escale de votre navire',
+      duration: 'Durée confirmée à la réservation', time: 'Départ organisé selon l’escale de votre navire',
       includes: [
         'Horaire organisé selon l’escale de votre navire',
         'Guide dromadaire professionnel pendant toute la balade',
@@ -206,7 +206,7 @@ export const PACKAGE_TEXT = {
       name: 'Landausflug für Kreuzfahrer: Kamelritt',
       tagline: 'Passend zum Zeitplan Ihres Schiffes, mit Zeitpuffer',
       shortDesc: 'Ein Kamelritt für Ihren Landgang in Agadir, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer, mit Nomadenkleidung für Fotos und einer Mahlzeit auf der Ranch.',
-      duration: '~2 Stunden', time: 'Flexible Abfahrtszeiten tagsüber, passend zur Liegezeit Ihres Schiffes',
+      duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrt passend zur Liegezeit Ihres Schiffes',
       includes: [
         'Zeitplanung passend zur Liegezeit Ihres Schiffes',
         'Professioneller Kamelführer während der gesamten Tour',

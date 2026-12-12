@@ -94,6 +94,14 @@ function DescSection({ pkg }) {
            `La balade traverse le village d’Aghroud, puis une forêt d’eucalyptus, avant de rejoindre l’embouchure du Souss Massa, un site réputé pour ses oiseaux. Selon la marée, vous pouvez y voir des flamants roses et des oiseaux migrateurs. Au coucher du soleil, votre guide prend les photos avec votre propre téléphone ou appareil.`,
            `Der Weg führt durch das Dorf Aghroud und einen Eukalyptuswald zur Mündung des Souss Massa, einem bekannten Vogelschutzgebiet. Je nach Gezeiten sehen Sie dort Flamingos und Zugvögel. Zum Sonnenuntergang fotografiert Ihr Guide Sie mit Ihrem eigenen Handy oder Fotoapparat.`)}
       </p>
+      {pkg.id !== 'cruise' && (
+        <p className="det-desc">
+          <strong>{L('Departure time: ', 'Heure de départ : ', 'Abfahrtszeit: ')}</strong>
+          {L('The departure time varies with the season so you can make the most of the light and the sunset. The exact time is confirmed when you book. We adapt the departure time to your chosen date and the local sunset time. Weather and the day\'s organisation can also affect it.',
+             'L’heure de départ varie selon la saison afin de profiter au mieux de la lumière et du coucher du soleil. L’horaire exact est confirmé lors de la réservation. Nous adaptons l’heure du départ à la date choisie et à l’heure locale du coucher du soleil. La météo et l’organisation de la journée peuvent aussi l’influencer.',
+             'Die Abfahrtszeit richtet sich nach der Jahreszeit, damit Sie das Licht und den Sonnenuntergang bestmöglich genießen. Die genaue Uhrzeit wird bei der Buchung bestätigt. Wir passen die Abfahrtszeit an das gewählte Datum und die örtliche Sonnenuntergangszeit an. Auch Wetter und Tagesablauf können sie beeinflussen.')}
+        </p>
+      )}
       {(pkg.id === 'bbq' || pkg.id === 'couscous') && (
         <p className="det-desc">
           {L(`On your return to the ranch, our family chef — a culinary professional with over 40 years of experience — will have prepared ${pkg.id === 'bbq' ? 'a full barbecue dinner' : 'a traditional couscous with argan oil'} for your group. Vegetarian options are available on request at the time of booking.`,
@@ -192,7 +200,9 @@ function PricingCard({ pkg, onBook }) {
         {L('Book via WhatsApp', 'Réserver sur WhatsApp', 'Per WhatsApp buchen')}
       </a>
       <p className="det-card__note">
-        {L(`Max ${pkg.maxGuests} guests per tour. Hotel pickup from Agadir only.`, `${pkg.maxGuests} voyageurs maximum par balade. Prise en charge à l’hôtel à Agadir uniquement.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Hotelabholung nur in Agadir.`)}
+        {pkg.id === 'cruise'
+          ? L(`Max ${pkg.maxGuests} guests per tour. Port transfer arranged and paid separately.`, `${pkg.maxGuests} voyageurs maximum par balade. Transfert depuis le port organisé et réglé séparément.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Hafentransfer separat organisiert und bezahlt.`)
+          : L(`Max ${pkg.maxGuests} guests per tour. Transport included from the relevant Agadir hotels only.`, `${pkg.maxGuests} voyageurs maximum par balade. Transport inclus uniquement depuis les hôtels d’Agadir concernés.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Transport nur ab den betreffenden Hotels in Agadir inklusive.`)}
       </p>
     </div>
   )

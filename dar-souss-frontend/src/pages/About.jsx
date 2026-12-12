@@ -245,7 +245,7 @@ function CtaStrip() {
     <section className="about-cta fade-up" ref={ref}>
       <div className="container about-cta__inner">
         <h2>{L('Ready to join us?', 'Prêt à nous rejoindre ?', 'Bereit, uns zu begleiten?')}</h2>
-        <p>{L('Daily departures at 6:30 pm and 7:00 pm from your Agadir hotel.', 'Départs tous les jours à 18h30 et 19h00 depuis votre hôtel d’Agadir.', 'Tägliche Abfahrten um 18:30 und 19:00 Uhr ab Ihrem Hotel in Agadir.')}</p>
+        <p>{L('The departure time varies with the season; the exact time is confirmed when you book.', 'L’heure de départ varie selon la saison ; l’horaire exact est confirmé lors de la réservation.', 'Die Abfahrtszeit richtet sich nach der Jahreszeit; die genaue Uhrzeit wird bei der Buchung bestätigt.')}</p>
         <div className="about-cta__actions">
           <Link to={P.experiences} className="btn-primary"><span>{L('Browse Experiences', 'Voir les expériences', 'Erlebnisse ansehen')}</span></Link>
           <Link to={P.contact} className="btn-outline">{L('Get in Touch', 'Nous contacter', 'Kontakt aufnehmen')}</Link>

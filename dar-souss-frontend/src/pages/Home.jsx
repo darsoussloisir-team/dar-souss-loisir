@@ -245,7 +245,7 @@ function CtaBanner() {
       <div className="container cta-banner__inner">
         <div>
           <h2 className="cta-banner__title">{L('Ready to experience it?', 'Prêt à vivre cette expérience ?', 'Bereit für dieses Erlebnis?')}</h2>
-          <p className="cta-banner__sub">{L('Daily departures at 6:30 pm and 7:00 pm. Hotel pickup included.', 'Départs tous les jours à 18h30 et 19h00. Prise en charge à l’hôtel incluse (centre d’Agadir et côte).', 'Tägliche Abfahrten um 18:30 und 19:00 Uhr. Hotelabholung inklusive (Agadir-Zentrum und Küste).')}</p>
+          <p className="cta-banner__sub">{L('The departure time varies with the season and is confirmed when you book. Transport is included from the relevant Agadir hotels only.', 'L’heure de départ varie selon la saison et est confirmée lors de la réservation. Le transport est inclus uniquement depuis les hôtels d’Agadir concernés.', 'Die Abfahrtszeit richtet sich nach der Jahreszeit und wird bei der Buchung bestätigt. Der Transport ist nur ab den betreffenden Hotels in Agadir inklusive.')}</p>
         </div>
         <div className="cta-banner__actions">
           <Link to={P.experiences} className="btn-primary"><span>{L('Browse Experiences', 'Voir les expériences', 'Erlebnisse ansehen')}</span></Link>

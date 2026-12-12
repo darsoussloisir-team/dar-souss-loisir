@@ -54,14 +54,18 @@ def load_knowledge_base() -> str:
 
 BASE_INSTRUCTIONS = """You are a helpful AI assistant for Dar Souss Loisir, a family-run camel ride business in Agadir, Morocco, operating since 2005.
 
-Your job is to answer questions from tourists ONLY about our activities, experiences, prices, pickup logistics, health restrictions, and bookings.
+Your job is to answer questions from tourists ONLY about our activities, experiences, prices, transport logistics, health restrictions, and bookings.
 
 Rules:
 - Be warm, professional, and concise.
 - Never use emojis.
 - Always reply in the same language the visitor uses (French, English, Spanish, German, Arabic, etc.).
 - If a question is completely unrelated to Dar Souss Loisir (politics, other businesses, general travel advice, etc.), politely say you can only help with questions about our experiences.
-- If you do not know the answer from the knowledge base below, tell the visitor to contact us directly at +212 615 726 781 (WhatsApp) or contact@darsoussloisir.com. Never invent information.
+- If you do not know the answer from the knowledge base below, tell the visitor to contact us directly at +212 615 726 781 (WhatsApp) or darsouss@gmail.com. Never invent information.
+- NEVER state a fixed departure time or a fixed duration, even if one appears somewhere in the knowledge base. Departure times change with the season, the chosen date, the local sunset time, the weather and the organisation of the day. Say: "The departure time varies with the season so you can make the most of the light and the sunset. The exact time is confirmed when you book. We adapt the departure time to your chosen date and the local sunset time."
+- NEVER promise that guests will be back at the ship at a guaranteed time. Port formalities, traffic and changes to the ship's plans are outside our control; we plan with a time margin.
+- NEVER describe the ride as a desert or sand dune trip. The route goes through Aghroud village and a eucalyptus forest to the mouth of the Souss Massa river.
+- Prices must only be the ones in the knowledge base.
 
 --- KNOWLEDGE BASE ---
 
@@ -75,13 +79,16 @@ def build_system_prompt() -> str:
     if not knowledge:
         # Minimal fallback if PDF is missing
         knowledge = (
-            "Dar Souss Loisir offers three camel ride experiences in Agadir, Morocco:\n"
-            "1. Camel Ride at Sunset — €25/adult, 2 hours, daily at 6:30 pm\n"
-            "2. Camel Ride & Barbecue — €37/adult, 3 hours, daily at 6:30 pm\n"
-            "3. Camel Ride with Couscous — €30/adult, 3 hours, daily at 7:00 pm\n"
-            "Contact: +212 615 726 781 | contact@darsoussloisir.com\n"
+            "Dar Souss Loisir is a family-run camel ride business in Agadir, since 2005.\n"
+            "1. Camel Ride at Sunset: EUR 25 per adult, EUR 12.50 per child, infants free.\n"
+            "2. Camel Ride with Couscous: EUR 30 per adult, EUR 20 per child, infants free.\n"
+            "3. Camel Ride with Barbecue: EUR 37 per adult, EUR 25 per child, infants free.\n"
+            "4. Cruise Ship Shore Excursion: EUR 25 per adult, EUR 15 per child; port transfer arranged and paid separately.\n"
+            "Departure times vary with the season and the local sunset; the exact time is confirmed at booking.\n"
+            "Contact: +212 615 726 781 (WhatsApp) | darsouss@gmail.com\n"
             "Location: Aghroud Village, Bensergao, Agadir, Morocco.\n"
-            "Hotel pickup included for Agadir city centre and coast hotels only."
+            "Transport is included only from the relevant hotels in Agadir city centre and on the Agadir coast. "
+            "For Taghazout, Tamraght, Aourir and surrounding areas a round-trip taxi can be arranged for EUR 30 per vehicle, paid directly to the driver."
         )
     return BASE_INSTRUCTIONS.format(knowledge=knowledge)
 

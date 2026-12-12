@@ -40,9 +40,9 @@ export const PACKAGES = [
     id: 'sunset',
     name: 'Camel Ride at Sunset',
     tagline: 'The purest form of the experience',
-    shortDesc: 'A two-hour camel ride through the village of Aghroud, the eucalyptus forest, and the mouth of the Souss Massa River — ending with mint tea at the ranch.',
-    duration: '2 hours',
-    time: 'Daily at 6:30 pm',
+    shortDesc: 'A guided camel ride through the village of Aghroud, the eucalyptus forest, and the mouth of the Souss Massa River — ending with mint tea at the ranch.',
+    duration: 'Duration confirmed at booking',
+    time: 'Departure time varies by season',
     maxGuests: 15,
     prices: { adult: 25, child: 12.5, infant: 0 },
     // ↓ Replace with your own photo
@@ -61,7 +61,7 @@ export const PACKAGES = [
     ],
     excludes: [
       'Pickup from cruise ships at Agadir port',
-      'Pickup from Taghazout, Tamraght, Aourir, Imiwaddar',
+      'Transport from Taghazout, Tamraght, Aourir and surrounding areas (a round-trip taxi can be arranged for €30 per vehicle, paid directly to the driver)',
     ],
     healthNotes: [
       'Not recommended for travelers with serious back or hip conditions',
@@ -83,8 +83,8 @@ export const PACKAGES = [
     name: 'Camel Ride & Barbecue',
     tagline: 'The full nomadic evening',
     shortDesc: 'Everything in the Sunset Ride, followed by a full barbecue dinner prepared by our family chef — a man with over 40 years of culinary expertise.',
-    duration: '3 hours',
-    time: 'Daily at 6:30 pm',
+    duration: 'Duration confirmed at booking',
+    time: 'Departure time varies by season',
     maxGuests: 15,
     prices: { adult: 37, child: 25, infant: 0 },
     featured: true,
@@ -103,7 +103,7 @@ export const PACKAGES = [
     ],
     excludes: [
       'Pickup from cruise ships at Agadir port',
-      'Pickup from Taghazout, Tamraght, Aourir, Imiwaddar',
+      'Transport from Taghazout, Tamraght, Aourir and surrounding areas (a round-trip taxi can be arranged for €30 per vehicle, paid directly to the driver)',
     ],
     healthNotes: [
       'Not recommended for travelers with serious back or hip conditions',
@@ -125,8 +125,8 @@ export const PACKAGES = [
     name: 'Camel Ride with Couscous',
     tagline: 'Tradition on a plate',
     shortDesc: 'The Sunset Ride followed by a traditional Moroccan couscous with argan oil, prepared by our family chef and served at the ranch.',
-    duration: '3 hours',
-    time: 'Daily at 7:00 pm',
+    duration: 'Duration confirmed at booking',
+    time: 'Departure time varies by season',
     maxGuests: 15,
     prices: { adult: 30, child: 20, infant: 0 },
     heroImage: image11,
@@ -141,7 +141,7 @@ export const PACKAGES = [
     ],
     excludes: [
       'Pickup from cruise ships at Agadir port',
-      'Pickup from Taghazout, Tamraght, Aourir, Imiwaddar',
+      'Transport from Taghazout, Tamraght, Aourir and surrounding areas (a round-trip taxi can be arranged for €30 per vehicle, paid directly to the driver)',
     ],
     healthNotes: [
       'Not recommended for travelers with serious back or hip conditions',
@@ -163,8 +163,8 @@ export const PACKAGES = [
   name: 'Cruise Ship Shore Excursion',
   tagline: 'Planned around your ship\'s schedule, with a time margin',
   shortDesc: 'A flexible camel excursion built around cruise arrival times, with traditional nomad dress for photos and a meal at the ranch — planned with a time margin around your ship\'s departure.',
-  duration: '~2 hours',
-  time: 'Flexible daytime departures, scheduled around your ship\'s port call',
+  duration: 'Duration confirmed at booking',
+  time: 'Departure planned around your ship\'s port call',
   maxGuests: 12,
   prices: { adult: 25, child: 15, infant: 0 }, 
   heroImage: image25,

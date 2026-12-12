@@ -52,7 +52,7 @@ export default function Footer() {
               <li><a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a></li>
               <li><a href="tel:+212615726781">+212 615 726 781</a></li>
               <li>{L('Aghroud Village, Agadir, Morocco', 'Village d’Aghroud, Agadir, Maroc', 'Dorf Aghroud, Agadir, Marokko')}</li>
-              <li>{L('Daily departures 6:30 pm & 7:00 pm', 'Départs tous les jours à 18h30 et 19h00', 'Tägliche Abfahrten um 18:30 und 19:00 Uhr')}</li>
+              <li>{L('Departure time varies by season', 'Horaire de départ selon la saison', 'Abfahrtszeit je nach Jahreszeit')}</li>
             </ul>
           </div>
         </div>
