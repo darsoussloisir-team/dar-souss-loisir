@@ -1,3 +1,4 @@
+import { useL } from '../i18n'
 import { useState } from 'react'
 import { X } from 'lucide-react'
 import image1 from '../assets/images/Barbecue.jpg'
@@ -55,7 +56,36 @@ import './Gallery.css'
 
 const FILTERS = ['all', 'landscape', 'ride', 'ranch', 'food']
 
+const CAPTIONS = {
+  'Barbecue Experience': ['Expérience barbecue', 'Barbecue-Erlebnis'],
+  'Camel Experience': ['Expérience dromadaire', 'Kamelerlebnis'],
+  'Camel Ride': ['Balade à dos de dromadaire', 'Kameltour'],
+  'Camels by the River': ['Dromadaires au bord de la rivière', 'Kamele am Fluss'],
+  'Our Guests': ['Nos voyageurs', 'Unsere Gäste'],
+  'Our Clients': ['Nos clients', 'Unsere Kunden'],
+  'Camel Ride Experience': ['Balade à dos de dromadaire', 'Kameltour-Erlebnis'],
+  'Guests by the River': ['Voyageurs au bord de la rivière', 'Gäste am Fluss'],
+  'Traditional Moroccan Experience': ['Expérience marocaine traditionnelle', 'Traditionelles marokkanisches Erlebnis'],
+  'Traditional Couscous': ['Couscous traditionnel', 'Traditioneller Couscous'],
+  'Fresh Bread': ['Pain frais', 'Frisches Brot'],
+  'Group Experience': ['Expérience en groupe', 'Gruppenerlebnis'],
+  'River Landscape': ['Paysage au bord de la rivière', 'Flusslandschaft'],
+  'Sunset Experience': ['Expérience au coucher du soleil', 'Sonnenuntergangserlebnis'],
+  'Sunset by the Lake': ['Coucher de soleil au bord du lac', 'Sonnenuntergang am See'],
+  'Sunset by the River': ['Coucher de soleil au bord de la rivière', 'Sonnenuntergang am Fluss'],
+  'Moroccan Tea & Cakes': ['Thé marocain et gâteaux', 'Marokkanischer Tee und Gebäck'],
+}
+const FILTER_LABELS = {
+  all: ['All Photos', 'Toutes les photos', 'Alle Fotos'],
+  landscape: ['Landscape', 'Paysages', 'Landschaft'],
+  ride: ['Ride', 'Balade', 'Tour'],
+  ranch: ['Ranch', 'Ranch', 'Ranch'],
+  food: ['Food', 'Repas', 'Essen'],
+}
+
 export default function Gallery() {
+  const L = useL()
+  const cap = c => (CAPTIONS[c] ? L(c, CAPTIONS[c][0], CAPTIONS[c][1]) : c)
   const [active, setActive] = useState('all')
   const [lightbox, setLightbox] = useState(null)
 
@@ -65,12 +95,12 @@ export default function Gallery() {
     <>
       <section className="page-hero">
         <div className="page-hero__bg">
-          <img src={image6} alt="Gallery" />
+          <img src={image6} alt={L('Gallery', 'Galerie', 'Galerie')} />
         </div>
         <div className="container page-hero__content">
-          <span className="section-label page-hero__label">Photo Gallery</span>
+          <span className="section-label page-hero__label">{L('Photo Gallery', 'Galerie photos', 'Fotogalerie')}</span>
           <div className="divider-line" />
-          <h1 className="page-hero__title">The Experience<br /><em>in Pictures</em></h1>
+          <h1 className="page-hero__title">{L(<>The Experience<br /><em>in Pictures</em></>, <>L’expérience<br /><em>en images</em></>, <>Das Erlebnis<br /><em>in Bildern</em></>)}</h1>
         </div>
       </section>
 
@@ -85,7 +115,7 @@ export default function Gallery() {
                 className={`gallery-filter ${active === f ? 'gallery-filter--active' : ''}`}
                 onClick={() => setActive(f)}
               >
-                {f === 'all' ? 'All Photos' : f.charAt(0).toUpperCase() + f.slice(1)}
+                {L(...FILTER_LABELS[f])}
               </button>
             ))}
           </div>
@@ -104,8 +134,8 @@ export default function Gallery() {
         <div className="lightbox" onClick={() => setLightbox(null)}>
           <button className="lightbox__close" onClick={() => setLightbox(null)}><X size={22} /></button>
           <div className="lightbox__img-wrap" onClick={e => e.stopPropagation()}>
-            <img src={lightbox.src} alt={lightbox.caption} />
-            <p className="lightbox__caption">{lightbox.caption}</p>
+            <img src={lightbox.src} alt={cap(lightbox.caption)} />
+            <p className="lightbox__caption">{cap(lightbox.caption)}</p>
           </div>
         </div>
       )}
@@ -115,11 +145,13 @@ export default function Gallery() {
 
 function GalleryItem({ img, delay, onClick }) {
   const ref = useScrollReveal()
+  const L = useL()
+  const caption = CAPTIONS[img.caption] ? L(img.caption, CAPTIONS[img.caption][0], CAPTIONS[img.caption][1]) : img.caption
   return (
     <div className={`gallery-item fade-up d${delay + 1}`} ref={ref} onClick={onClick}>
-      <img src={img.src} alt={img.caption} loading="lazy" />
+      <img src={img.src} alt={caption} loading="lazy" />
       <div className="gallery-item__overlay">
-        <p className="gallery-item__caption">{img.caption}</p>
+        <p className="gallery-item__caption">{caption}</p>
       </div>
     </div>
   )

@@ -1,3 +1,5 @@
+import { useL, usePaths } from '../i18n'
+const ABOUT_YEARS = new Date().getFullYear() - 2005
 import { Link } from 'react-router-dom'
 import { Star, ExternalLink } from 'lucide-react'
 import { REVIEWS, REVIEW_LINKS } from '../data/content'
@@ -43,22 +45,24 @@ export default function About() {
 }
 
 function PageHero() {
+  const L = useL()
   return (
     <section className="page-hero">
       <div className="page-hero__bg">
-        <img src={image16} alt="Camel trek" />
+        <img src={image16} alt={L('Camel trek', 'Randonnée à dos de dromadaire', 'Kameltrekking')} />
       </div>
       <div className="container page-hero__content">
-        <span className="section-label page-hero__label">Our Story</span>
+        <span className="section-label page-hero__label">{L('Our Story', 'Notre histoire', 'Über uns')}</span>
         <div className="divider-line" />
-        <h1 className="page-hero__title">Seventeen years of<br /><em>one singular craft</em></h1>
-        <p className="page-hero__sub">We do nothing but camel rides. We have done so since 2005 and we intend to keep doing so.</p>
+        <h1 className="page-hero__title">{L(<>{ABOUT_YEARS} years of<br /><em>one singular craft</em></>, <>{ABOUT_YEARS} ans consacrés<br /><em>à un seul métier</em></>, <>{ABOUT_YEARS} Jahre für<br /><em>ein einziges Handwerk</em></>)}</h1>
+        <p className="page-hero__sub">{L('We do nothing but camel rides. We have done so since 2005 and we intend to keep doing so.', 'Nous ne faisons que des balades à dos de dromadaire. C’est ainsi depuis 2005 et nous comptons bien continuer.', 'Wir bieten nichts anderes als Kameltouren an. Das tun wir seit 2005 und das soll auch so bleiben.')}</p>
       </div>
     </section>
   )
 }
 
 function Story() {
+  const L = useL()
   const ref1 = useScrollReveal()
   const ref2 = useScrollReveal()
   return (
@@ -67,38 +71,35 @@ function Story() {
         <div className="about-story__layout">
           <div className="about-story__images fade-up" ref={ref1}>
             <div className="about-story__img-main">
-              <img src={image21} alt="The Souss Massa River mouth at sunset" />
+              <img src={image21} alt={L('The Souss Massa River mouth at sunset', 'L’embouchure du Souss Massa au coucher du soleil', 'Die Mündung des Souss Massa bei Sonnenuntergang')} />
             </div>
             <div className="about-story__img-inset">
-              <img src={image24} alt="Moroccan mint tea ceremony at the ranch" />
+              <img src={image24} alt={L('Moroccan mint tea ceremony at the ranch', 'Cérémonie du thé à la menthe au ranch', 'Marokkanische Minztee-Zeremonie auf der Ranch')} />
               <div className="about-story__badge">
                 <span className="about-story__badge-n">2005</span>
-                <span className="about-story__badge-l">Est. in Agadir</span>
+                <span className="about-story__badge-l">{L('Est. in Agadir', 'Fondé à Agadir', 'Gegründet in Agadir')}</span>
               </div>
             </div>
           </div>
 
           <div className="about-story__text fade-up d2" ref={ref2}>
-            <span className="section-label">Who We Are</span>
+            <span className="section-label">{L('Who We Are', 'Qui sommes-nous', 'Wer wir sind')}</span>
             <div className="divider-line" />
-            <h2>A family business built<br /><em>on a single conviction</em></h2>
+            <h2>{L(<>A family business built<br /><em>on a single conviction</em></>, <>Une entreprise familiale née<br /><em>d’une seule conviction</em></>, <>Ein Familienbetrieb, gegründet<br /><em>auf einer einzigen Überzeugung</em></>)}</h2>
             <p>
-              Dar Souss Loisir was born from a simple conviction: that tourists deserve a genuine
-              encounter with nomadic life — not a two-minute photo opportunity on a tired animal
-              surrounded by salespeople.
+              {L(`Dar Souss Loisir was born from a simple conviction: that tourists deserve a genuine encounter with nomadic life — not a two-minute photo opportunity on a tired animal surrounded by salespeople.`,
+                 `Dar Souss Loisir est né d’une conviction simple : les voyageurs méritent une vraie rencontre avec la vie nomade, et non deux minutes de photo sur un animal fatigué entouré de vendeurs.`,
+                 `Dar Souss Loisir entstand aus einer einfachen Überzeugung: Reisende verdienen eine echte Begegnung mit dem Nomadenleben — keine Zwei-Minuten-Fotogelegenheit auf einem müden Tier, umringt von Verkäufern.`)}
             </p>
             <p>
-              From our ranch in Aghroud Bensergao, we take you through the village, across
-              a eucalyptus forest, and down to the mouth of the Souss Massa River — one of
-              Morocco's most important bird sanctuaries and, depending on the tide, home to
-              flocks of flamingos and migratory birds.
+              {L(`From our ranch in Aghroud Bensergao, we take you through the village, across a eucalyptus forest, and down to the mouth of the Souss Massa River — one of Morocco's most important bird sanctuaries and, depending on the tide, home to flocks of flamingos and migratory birds.`,
+                 `Depuis notre ranch d’Aghroud Bensergao, nous vous emmenons à travers le village, puis la forêt d’eucalyptus, jusqu’à l’embouchure du Souss Massa, l’un des sanctuaires d’oiseaux les plus importants du Maroc où, selon la marée, vivent des groupes de flamants roses et d’oiseaux migrateurs.`,
+                 `Von unserer Ranch in Aghroud Bensergao führen wir Sie durch das Dorf, durch einen Eukalyptuswald und hinunter zur Mündung des Souss Massa — eines der wichtigsten Vogelschutzgebiete Marokkos, in dem je nach Gezeiten Flamingos und Zugvögel zu sehen sind.`)}
             </p>
             <p>
-              After seventeen years, our approach remains unchanged: one tourist per camel,
-              a maximum of fifteen guests per tour, no upselling, and a guide who knows every
-              stretch of this land by name. What follows the ride — mint tea, couscous, or a
-              full barbecue — is prepared by a family member who has been cooking Moroccan food
-              for over four decades.
+              {L(`After ${ABOUT_YEARS} years, our approach remains unchanged: one camel per adult (children under 12 share with a parent), a maximum of fifteen guests per tour, no upselling, and a guide who knows every stretch of this land by name. What follows the ride — mint tea, couscous, or a full barbecue — is prepared by a family member who has been cooking Moroccan food for over four decades.`,
+                 `Après ${ABOUT_YEARS} ans, notre approche n’a pas changé : un dromadaire par adulte (les enfants de moins de 12 ans partagent avec un parent), quinze voyageurs maximum par balade, aucune vente forcée, et un guide qui connaît chaque coin de cette terre. Ce qui suit la balade — thé à la menthe, couscous ou barbecue complet — est préparé par un membre de la famille qui cuisine marocain depuis plus de quarante ans.`,
+                 `Nach ${ABOUT_YEARS} Jahren ist unser Ansatz derselbe geblieben: ein Dromedar pro Erwachsenem (Kinder unter 12 Jahren reiten mit einem Elternteil), höchstens fünfzehn Gäste pro Tour, kein Verkaufsdruck und ein Guide, der jeden Winkel dieses Landes kennt. Was nach der Tour folgt — Minztee, Couscous oder ein komplettes Barbecue — bereitet ein Familienmitglied zu, das seit über vierzig Jahren marokkanisch kocht.`)}
             </p>
           </div>
         </div>
@@ -109,45 +110,34 @@ function Story() {
 
 function Pillars() {
   const ref = useScrollReveal()
+  const L = useL()
   const items = [
-    {
-      num: '01',
-      title: 'One Tourist per Camel',
-      body: 'Your comfort and the animal\'s well-being are never negotiated. Children under 12 share with a parent for safety — that is the only exception.',
-    },
-    {
-      num: '02',
-      title: 'No Hidden Agendas',
-      body: 'We specialise exclusively in camel rides. We do not stop at craft shops, we do not sell excursions mid-ride, and we do not lower prices to compensate for upselling.',
-    },
-    {
-      num: '03',
-      title: 'Transparent Pricing',
-      body: 'The price you see on our website is the price you pay. Adults, children, and infants are listed clearly. There are no supplements at pickup.',
-    },
-    {
-      num: '04',
-      title: 'Family Cooking',
-      body: 'Our chef has over 40 years of culinary expertise. He is a family member who appears regularly at the ranch and whose food is the reason many guests book again.',
-    },
-    {
-      num: '05',
-      title: 'Animal Welfare',
-      body: 'Our dromedaries are domestic, calm, and well cared for. We limit group sizes so the animals are never overworked. Tours are cancelled in rain — flat-footed camels slip.',
-    },
-    {
-      num: '06',
-      title: 'Punctual Pickup',
-      body: 'Your guide meets you at your hotel reception with your reservation visible. The drive to the ranch is ten minutes. We have never left anyone waiting.',
-    },
+    { num: '01',
+      title: L('One Camel per Adult', 'Un dromadaire par adulte', 'Ein Dromedar pro Erwachsenem'),
+      body: L('Your comfort and the animal\'s well-being are never negotiated. Children under 12 share with a parent for safety — that is the only exception.', 'Votre confort et le bien-être de l’animal ne se négocient jamais. Les enfants de moins de 12 ans partagent avec un parent pour leur sécurité : c’est la seule exception.', 'Ihr Komfort und das Wohl des Tieres sind nicht verhandelbar. Kinder unter 12 Jahren reiten aus Sicherheitsgründen mit einem Elternteil — das ist die einzige Ausnahme.') },
+    { num: '02',
+      title: L('No Hidden Agendas', 'Aucune arrière-pensée', 'Keine versteckten Absichten'),
+      body: L('We specialise exclusively in camel rides. We do not stop at craft shops, we do not sell excursions mid-ride, and we do not lower prices to compensate for upselling.', 'Nous nous spécialisons exclusivement dans les balades à dos de dromadaire. Pas d’arrêt dans des boutiques d’artisanat, pas de vente d’excursions pendant la balade, pas de prix bradés compensés par des ventes forcées.', 'Wir sind ausschließlich auf Kameltouren spezialisiert. Wir halten nicht an Souvenirläden, verkaufen keine Ausflüge während der Tour und senken keine Preise, um Verkaufsdruck auszugleichen.') },
+    { num: '03',
+      title: L('Transparent Pricing', 'Des tarifs transparents', 'Transparente Preise'),
+      body: L('The price you see on our website is the price you pay. Adults, children, and infants are listed clearly. There are no supplements at pickup.', 'Le prix affiché sur notre site est le prix que vous payez. Adultes, enfants et bébés sont clairement indiqués. Aucun supplément n’est demandé lors de la prise en charge.', 'Der Preis auf unserer Website ist der Preis, den Sie zahlen. Erwachsene, Kinder und Babys sind klar aufgeführt. Bei der Abholung gibt es keine Aufschläge.') },
+    { num: '04',
+      title: L('Family Cooking', 'Une cuisine de famille', 'Familienküche'),
+      body: L('Our chef has over 40 years of culinary expertise. He is a family member who appears regularly at the ranch and whose food is the reason many guests book again.', 'Notre chef a plus de 40 ans d’expérience en cuisine. C’est un membre de la famille, présent régulièrement au ranch, et sa cuisine est la raison pour laquelle de nombreux voyageurs reviennent.', 'Unser Koch hat über 40 Jahre Erfahrung. Er ist ein Familienmitglied, regelmäßig auf der Ranch, und sein Essen ist der Grund, warum viele Gäste wiederkommen.') },
+    { num: '05',
+      title: L('Animal Welfare', 'Bien-être animal', 'Tierwohl'),
+      body: L('Our dromedaries are domestic, calm, and well cared for. We limit group sizes so the animals are never overworked. Tours are cancelled in rain — flat-footed camels slip.', 'Nos dromadaires sont domestiques, calmes et bien soignés. Nous limitons la taille des groupes pour ne jamais surmener les animaux. Les balades sont annulées en cas de pluie : les dromadaires glissent sur sol mouillé.', 'Unsere Dromedare sind zahm, ruhig und gut versorgt. Wir begrenzen die Gruppengröße, damit die Tiere nie überlastet werden. Bei Regen werden die Touren abgesagt — Kamele rutschen auf nassem Boden aus.') },
+    { num: '06',
+      title: L('Punctual Pickup', 'Prise en charge ponctuelle', 'Pünktliche Abholung'),
+      body: L('Your guide meets you at your hotel reception with your reservation visible. The drive to the ranch is ten minutes. We have never left anyone waiting.', 'Votre guide vous retrouve à la réception de votre hôtel avec votre réservation en main. Le trajet jusqu’au ranch dure dix minutes. Nous n’avons jamais laissé personne attendre.', 'Ihr Guide holt Sie mit sichtbarer Reservierung an der Hotelrezeption ab. Die Fahrt zur Ranch dauert zehn Minuten. Wir haben noch nie jemanden warten lassen.') },
   ]
   return (
     <section className="pillars">
       <div className="container">
         <div className="pillars__header fade-up" ref={ref}>
-          <span className="section-label">What Sets Us Apart</span>
+          <span className="section-label">{L('What Sets Us Apart', 'Ce qui nous distingue', 'Was uns auszeichnet')}</span>
           <div className="divider-line" />
-          <h2>Six commitments we<br /><em>never compromise on</em></h2>
+          <h2>{L(<>Six commitments we<br /><em>never compromise on</em></>, <>Six engagements sur lesquels<br /><em>nous ne cédons jamais</em></>, <>Sechs Versprechen, bei denen<br /><em>wir keine Kompromisse machen</em></>)}</h2>
         </div>
         <div className="pillars__grid">
           {items.map((item, i) => <PillarCard key={item.num} item={item} delay={i % 3} />)}
@@ -170,25 +160,26 @@ function PillarCard({ item, delay }) {
 
 function Chef() {
   const ref = useScrollReveal()
+  const L = useL()
   return (
     <section className="chef">
       <div className="chef__img">
-        <img src={image1} alt="Traditional Moroccan couscous with argan oil" />
+        <img src={image1} alt={L('Traditional Moroccan couscous with argan oil', 'Couscous marocain traditionnel à l’huile d’argan', 'Traditioneller marokkanischer Couscous mit Arganöl')} />
         <div className="chef__img-ov" />
       </div>
       <div className="chef__text fade-up" ref={ref}>
-        <span className="section-label" style={{ color: 'var(--green-gold)' }}>Our Kitchen</span>
+        <span className="section-label" style={{ color: 'var(--green-gold)' }}>{L('Our Kitchen', 'Notre cuisine', 'Unsere Küche')}</span>
         <div className="divider-line" />
-        <h2 style={{ color: 'var(--sand-50)' }}>Four decades of<br /><em style={{ color: 'var(--terra-400)' }}>Moroccan expertise</em></h2>
+        <h2 style={{ color: 'var(--sand-50)' }}>{L(<>Four decades of<br /><em style={{ color: 'var(--terra-400)' }}>Moroccan expertise</em></>, <>Quatre décennies de<br /><em style={{ color: 'var(--terra-400)' }}>savoir-faire marocain</em></>, <>Vier Jahrzehnte<br /><em style={{ color: 'var(--terra-400)' }}>marokkanische Erfahrung</em></>)}</h2>
         <p style={{ color: 'var(--sand-300)', marginBottom: '1.25rem' }}>
-          Our family chef has been cooking Moroccan food for over forty years. He visits the
-          ranch regularly, guides our kitchen, and ensures that every couscous, every
-          barbecue, and every plate of salads reflects what Moroccan hospitality actually
-          tastes like — not what it looks like on a tourist menu.
+          {L(`Our family chef has been cooking Moroccan food for over forty years. He visits the ranch regularly, guides our kitchen, and ensures that every couscous, every barbecue, and every plate of salads reflects what Moroccan hospitality actually tastes like — not what it looks like on a tourist menu.`,
+             `Notre chef de famille cuisine marocain depuis plus de quarante ans. Il vient régulièrement au ranch, guide notre cuisine et veille à ce que chaque couscous, chaque barbecue et chaque assiette de salades reflète le vrai goût de l’hospitalité marocaine, et non l’apparence d’un menu pour touristes.`,
+             `Unser Familienkoch kocht seit über vierzig Jahren marokkanisch. Er besucht die Ranch regelmäßig, leitet unsere Küche und sorgt dafür, dass jeder Couscous, jedes Barbecue und jeder Salatteller so schmeckt, wie marokkanische Gastfreundschaft wirklich schmeckt — und nicht wie auf einer Touristenkarte.`)}
         </p>
         <p style={{ color: 'var(--sand-300)' }}>
-          Vegetarian options are always available. Simply let us know at the time of booking
-          and we will prepare accordingly.
+          {L(`Vegetarian options are always available. Simply let us know at the time of booking and we will prepare accordingly.`,
+             `Des options végétariennes sont toujours possibles. Indiquez-le simplement lors de la réservation et nous nous adapterons.`,
+             `Vegetarische Optionen sind immer möglich. Geben Sie dies einfach bei der Buchung an, und wir bereiten alles entsprechend vor.`)}
         </p>
       </div>
     </section>
@@ -197,19 +188,20 @@ function Chef() {
 
 function AllReviews() {
   const ref = useScrollReveal()
+  const L = useL()
   return (
     <section id="reviews" className="all-reviews">
       <div className="container">
         <div className="all-reviews__header fade-up" ref={ref}>
-          <span className="section-label">Guest Reviews</span>
+          <span className="section-label">{L('Guest Reviews', 'Avis des voyageurs', 'Gästebewertungen')}</span>
           <div className="divider-line" />
-          <h2>What travelers say<br /><em>about their experience</em></h2>
+          <h2>{L(<>What travelers say<br /><em>about their experience</em></>, <>Ce que disent les voyageurs<br /><em>de leur expérience</em></>, <>Das sagen Reisende<br /><em>über ihr Erlebnis</em></>)}</h2>
           <div className="all-reviews__links">
             <a href={REVIEW_LINKS.google} target="_blank" rel="noreferrer" className="reviews__platform-link">
-              All Google reviews <ExternalLink size={13} />
+              {L('All Google reviews', 'Tous les avis Google', 'Alle Google-Bewertungen')} <ExternalLink size={13} />
             </a>
             <a href={REVIEW_LINKS.viator} target="_blank" rel="noreferrer" className="reviews__platform-link">
-              All Viator reviews <ExternalLink size={13} />
+              {L('All Viator reviews', 'Tous les avis Viator', 'Alle Viator-Bewertungen')} <ExternalLink size={13} />
             </a>
           </div>
         </div>
@@ -247,14 +239,16 @@ function FullReviewCard({ review, delay }) {
 
 function CtaStrip() {
   const ref = useScrollReveal()
+  const L = useL()
+  const P = usePaths()
   return (
     <section className="about-cta fade-up" ref={ref}>
       <div className="container about-cta__inner">
-        <h2>Ready to join us?</h2>
-        <p>Daily departures at 6:30 pm and 7:00 pm from your Agadir hotel.</p>
+        <h2>{L('Ready to join us?', 'Prêt à nous rejoindre ?', 'Bereit, uns zu begleiten?')}</h2>
+        <p>{L('Daily departures at 6:30 pm and 7:00 pm from your Agadir hotel.', 'Départs tous les jours à 18h30 et 19h00 depuis votre hôtel d’Agadir.', 'Tägliche Abfahrten um 18:30 und 19:00 Uhr ab Ihrem Hotel in Agadir.')}</p>
         <div className="about-cta__actions">
-          <Link to="/experiences" className="btn-primary"><span>Browse Experiences</span></Link>
-          <Link to="/contact" className="btn-outline">Get in Touch</Link>
+          <Link to={P.experiences} className="btn-primary"><span>{L('Browse Experiences', 'Voir les expériences', 'Erlebnisse ansehen')}</span></Link>
+          <Link to={P.contact} className="btn-outline">{L('Get in Touch', 'Nous contacter', 'Kontakt aufnehmen')}</Link>
         </div>
       </div>
     </section>

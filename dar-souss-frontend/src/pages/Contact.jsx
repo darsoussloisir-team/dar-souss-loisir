@@ -4,21 +4,23 @@ import { Phone, Mail, MapPin, CheckCircle, Clock } from 'lucide-react'
 import { submitContact } from '../services/api'
 import { OWNER_EMAIL, mailtoUrl, whatsappUrl as buildWhatsapp } from '../utils/ownerMail'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useL, useLang } from '../i18n'
 import './Contact.css'
 import image18 from '../assets/images/GroupClients.webp'
 
 export default function Contact() {
+  const L = useL()
   return (
     <>
       <section className="page-hero">
         <div className="page-hero__bg">
-          <img src={image18} alt="Contact Dar Souss Loisir" />
+          <img src={image18} alt={L('Contact Dar Souss Loisir', 'Contacter Dar Souss Loisir', 'Dar Souss Loisir kontaktieren')} />
         </div>
         <div className="container page-hero__content">
-          <span className="section-label page-hero__label">Get in Touch</span>
+          <span className="section-label page-hero__label">{L('Get in Touch', 'Nous contacter', 'Kontakt aufnehmen')}</span>
           <div className="divider-line" />
-          <h1 className="page-hero__title">We are here<br /><em>to help</em></h1>
-          <p className="page-hero__sub">Questions about our experiences, availability, or anything else — we reply within a few hours.</p>
+          <h1 className="page-hero__title">{L(<>We are here<br /><em>to help</em></>, <>Nous sommes là<br /><em>pour vous aider</em></>, <>Wir sind<br /><em>für Sie da</em></>)}</h1>
+          <p className="page-hero__sub">{L('Questions about our experiences, availability, or anything else — we reply within a few hours.', 'Une question sur nos expériences, les disponibilités ou autre chose ? Nous répondons en quelques heures.', 'Fragen zu unseren Erlebnissen, zur Verfügbarkeit oder zu etwas anderem? Wir antworten innerhalb weniger Stunden.')}</p>
         </div>
       </section>
 
@@ -38,60 +40,64 @@ export default function Contact() {
 
 function ContactInfo() {
   const ref = useScrollReveal()
+  const L = useL()
   return (
     <div className="contact-info fade-up" ref={ref}>
-      <span className="section-label">Direct Contact</span>
+      <span className="section-label">{L('Direct Contact', 'Contact direct', 'Direkter Kontakt')}</span>
       <div className="divider-line" />
-      <h2 className="contact-info__title">The fastest way<br /><em>is WhatsApp</em></h2>
+      <h2 className="contact-info__title">{L(<>The fastest way<br /><em>is WhatsApp</em></>, <>Le moyen le plus rapide<br /><em>est WhatsApp</em></>, <>Am schnellsten geht es<br /><em>über WhatsApp</em></>)}</h2>
       <p className="contact-info__body">
-        For booking confirmations and quick questions, WhatsApp is always the fastest channel.
-        Send us a message and we will get back to you within a few hours, every day.
+        {L(`For booking confirmations and quick questions, WhatsApp is always the fastest channel. Send us a message and we will get back to you within a few hours, every day.`,
+           `Pour confirmer une réservation ou poser une question rapide, WhatsApp est toujours le canal le plus rapide. Envoyez-nous un message et nous vous répondons en quelques heures, tous les jours.`,
+           `Für Buchungsbestätigungen und kurze Fragen ist WhatsApp immer der schnellste Weg. Schreiben Sie uns, und wir antworten Ihnen täglich innerhalb weniger Stunden.`)}
       </p>
 
       <div className="contact-info__details">
         <a href="tel:+212615726781" className="contact-info__detail">
           <div className="contact-info__icon"><Phone size={15} /></div>
           <div>
-            <span className="contact-info__detail-label">Phone &amp; WhatsApp</span>
+            <span className="contact-info__detail-label">{L('Phone & WhatsApp', 'Téléphone et WhatsApp', 'Telefon & WhatsApp')}</span>
             <span className="contact-info__detail-value">+212 615 726 781</span>
           </div>
         </a>
         <a href={`mailto:${OWNER_EMAIL}`} className="contact-info__detail">
           <div className="contact-info__icon"><Mail size={15} /></div>
           <div>
-            <span className="contact-info__detail-label">Email</span>
+            <span className="contact-info__detail-label">{L('Email', 'E-mail', 'E-Mail')}</span>
             <span className="contact-info__detail-value">{OWNER_EMAIL}</span>
           </div>
         </a>
         <div className="contact-info__detail">
           <div className="contact-info__icon"><MapPin size={15} /></div>
           <div>
-            <span className="contact-info__detail-label">Location</span>
-            <span className="contact-info__detail-value">Aghroud Village, Bensergao, Agadir</span>
+            <span className="contact-info__detail-label">{L('Location', 'Lieu', 'Standort')}</span>
+            <span className="contact-info__detail-value">{L('Aghroud Village, Bensergao, Agadir', 'Village d’Aghroud, Bensergao, Agadir', 'Dorf Aghroud, Bensergao, Agadir')}</span>
           </div>
         </div>
         <div className="contact-info__detail">
           <div className="contact-info__icon"><Clock size={15} /></div>
           <div>
-            <span className="contact-info__detail-label">Departure Times</span>
-            <span className="contact-info__detail-value">Daily at 6:30 pm &amp; 7:00 pm</span>
+            <span className="contact-info__detail-label">{L('Departure Times', 'Horaires de départ', 'Abfahrtszeiten')}</span>
+            <span className="contact-info__detail-value">{L('Daily at 6:30 pm & 7:00 pm', 'Tous les jours à 18h30 et 19h00', 'Täglich um 18:30 und 19:00 Uhr')}</span>
           </div>
         </div>
       </div>
 
       <a
-        href="https://wa.me/212615726781?text=Hello%2C%20I%20have%20a%20question%20about%20your%20camel%20rides."
+        href={`https://wa.me/212615726781?text=${encodeURIComponent(L('Hello, I have a question about your camel rides.', 'Bonjour, j’ai une question sur vos balades à dos de dromadaire.', 'Hallo, ich habe eine Frage zu Ihren Kameltouren.'))}`}
         target="_blank"
         rel="noreferrer"
         className="btn-whatsapp"
       >
-        Open WhatsApp
+        {L('Open WhatsApp', 'Ouvrir WhatsApp', 'WhatsApp öffnen')}
       </a>
     </div>
   )
 }
 
 function ContactForm() {
+  const L = useL()
+  const lang = useLang()
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
   const [whatsappUrl, setWhatsappUrl] = useState('')
@@ -110,18 +116,18 @@ function ContactForm() {
       const status = err?.response?.status
       if (status >= 400 && status < 500) {
         const msg = err?.response?.data?.detail
-        setServerError(typeof msg === 'string' ? msg : 'Please check your details and try again.')
+        setServerError(typeof msg === 'string' ? msg : L('Please check your details and try again.', 'Veuillez vérifier vos informations et réessayer.', 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.'))
         return
       }
       // backend asleep or unreachable: the message still goes by email
     }
-    const url = mailtoUrl(`Website message from ${data.name}`, [
+    const url = mailtoUrl(`Website message (${lang.toUpperCase()}) from ${data.name}`, [
       'Hello Dar Souss Loisir,', '',
       data.message, '',
       `Name: ${data.name}`, `Email: ${data.email}`, data.phone ? `Phone / WhatsApp: ${data.phone}` : '',
     ])
     setMailLink(url)
-    setWhatsappUrl(waUrl || buildWhatsapp(`Hello, I am ${data.name}. ${data.message}`))
+    setWhatsappUrl(waUrl || buildWhatsapp(`${L('Hello, I am', 'Bonjour, je suis', 'Hallo, ich bin')} ${data.name}. ${data.message}`))
     setSubmitted(true)
     window.location.href = url
   }
@@ -131,47 +137,47 @@ function ContactForm() {
       {!submitted ? (
         <>
           <div className="contact-form-wrap__header">
-            <span className="section-label">Send a Message</span>
+            <span className="section-label">{L('Send a Message', 'Envoyer un message', 'Nachricht senden')}</span>
           </div>
           <form className="contact-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="form-group">
-              <label className="form-label">Full Name *</label>
-              <input className="form-input" placeholder="Your name" {...register('name', { required: 'Required', minLength: { value: 2, message: 'Too short' } })} />
+              <label className="form-label">{L('Full Name *', 'Nom complet *', 'Vollständiger Name *')}</label>
+              <input className="form-input" placeholder={L('Your name', 'Votre nom', 'Ihr Name')} {...register('name', { required: L('Required', 'Obligatoire', 'Pflichtfeld'), minLength: { value: 2, message: L('Too short', 'Trop court', 'Zu kurz') } })} />
               {errors.name && <span className="form-error">{errors.name.message}</span>}
             </div>
 
             <div className="contact-form__row">
               <div className="form-group">
-                <label className="form-label">Email *</label>
-                <input className="form-input" type="email" placeholder="your@email.com" {...register('email', { required: 'Required', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' } })} />
+                <label className="form-label">{L('Email *', 'E-mail *', 'E-Mail *')}</label>
+                <input className="form-input" type="email" placeholder="your@email.com" {...register('email', { required: L('Required', 'Obligatoire', 'Pflichtfeld'), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: L('Invalid email', 'E-mail invalide', 'Ungültige E-Mail') } })} />
                 {errors.email && <span className="form-error">{errors.email.message}</span>}
               </div>
               <div className="form-group">
-                <label className="form-label">Phone / WhatsApp</label>
+                <label className="form-label">{L('Phone / WhatsApp', 'Téléphone / WhatsApp', 'Telefon / WhatsApp')}</label>
                 <input className="form-input" type="tel" placeholder="+33 6 12 34 56 78" {...register('phone')} />
               </div>
             </div>
 
             <div className="form-group">
-              <label className="form-label">Your Message *</label>
-              <textarea className="form-textarea" rows={5} placeholder="How can we help? Ask about our experiences, availability, or accessibility." {...register('message', { required: 'Required', minLength: { value: 10, message: 'Message too short' } })} />
+              <label className="form-label">{L('Your Message *', 'Votre message *', 'Ihre Nachricht *')}</label>
+              <textarea className="form-textarea" rows={5} placeholder={L('How can we help? Ask about our experiences, availability, or accessibility.', 'Comment pouvons-nous vous aider ? Posez vos questions sur nos expériences, les disponibilités ou l’accessibilité.', 'Wie können wir helfen? Fragen Sie nach unseren Erlebnissen, der Verfügbarkeit oder der Barrierefreiheit.')} {...register('message', { required: L('Required', 'Obligatoire', 'Pflichtfeld'), minLength: { value: 10, message: L('Message too short', 'Message trop court', 'Nachricht zu kurz') } })} />
               {errors.message && <span className="form-error">{errors.message.message}</span>}
             </div>
 
             {serverError && <div className="contact-form__error">{serverError}</div>}
 
             <button type="submit" className="btn-primary contact-form__submit" disabled={isSubmitting}>
-              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+              <span>{isSubmitting ? L('Sending...', 'Envoi...', 'Wird gesendet...') : L('Send Message', 'Envoyer le message', 'Nachricht senden')}</span>
             </button>
           </form>
         </>
       ) : (
         <div className="contact-success">
           <CheckCircle size={44} strokeWidth={1.5} color="var(--green-deep)" />
-          <h3>Almost done</h3>
-          <p>Your email app should open with your message ready. Please press <strong>Send</strong> to finish. No email app? Write to <strong>{OWNER_EMAIL}</strong> or continue on WhatsApp.</p>
-          <a href={mailLink} className="btn-primary">Open email again</a>
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-whatsapp">Continue on WhatsApp</a>
+          <h3>{L('Almost done', 'Presque terminé', 'Fast geschafft')}</h3>
+          <p>{L(<>Your email app should open with your message ready. Please press <strong>Send</strong> to finish. No email app? Write to <strong>{OWNER_EMAIL}</strong> or continue on WhatsApp.</>, <>Votre application e-mail devrait s’ouvrir avec votre message prêt à envoyer. Appuyez sur <strong>Envoyer</strong> pour terminer. Pas d’application e-mail ? Écrivez à <strong>{OWNER_EMAIL}</strong> ou continuez sur WhatsApp.</>, <>Ihre E-Mail-App sollte sich mit der fertigen Nachricht öffnen. Tippen Sie auf <strong>Senden</strong>, um abzuschließen. Keine E-Mail-App? Schreiben Sie an <strong>{OWNER_EMAIL}</strong> oder machen Sie per WhatsApp weiter.</>)}</p>
+          <a href={mailLink} className="btn-primary">{L('Open email again', 'Rouvrir l’e-mail', 'E-Mail erneut öffnen')}</a>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-whatsapp">{L('Continue on WhatsApp', 'Continuer sur WhatsApp', 'Per WhatsApp fortfahren')}</a>
         </div>
       )}
     </div>
@@ -180,16 +186,17 @@ function ContactForm() {
 
 function MapSection() {
   const ref = useScrollReveal()
+  const L = useL()
   return (
     <section className="contact-map fade-up" ref={ref}>
       <div className="container">
         <div className="contact-map__inner">
           <div className="contact-map__text">
-            <span className="section-label">Find Us</span>
+            <span className="section-label">{L('Find Us', 'Nous trouver', 'So finden Sie uns')}</span>
             <div className="divider-line" />
-            <h3>Aghroud Village, Bensergao</h3>
-            <p>Our ranch is ten minutes from the Agadir city centre. We handle all logistics — simply provide your hotel name when booking and your guide will meet you at reception.</p>
-            <a href="https://maps.google.com/?q=Aghroud+Bensergao+Agadir+Morocco" target="_blank" rel="noreferrer" className="btn-outline">Open in Google Maps</a>
+            <h3>{L('Aghroud Village, Bensergao', 'Village d’Aghroud, Bensergao', 'Dorf Aghroud, Bensergao')}</h3>
+            <p>{L('Our ranch is ten minutes from the Agadir city centre. We handle all logistics — simply provide your hotel name when booking and your guide will meet you at reception.', 'Notre ranch se trouve à dix minutes du centre d’Agadir. Nous nous occupons de toute la logistique : indiquez simplement le nom de votre hôtel lors de la réservation et votre guide vous retrouvera à la réception.', 'Unsere Ranch liegt zehn Minuten vom Zentrum von Agadir entfernt. Wir kümmern uns um die gesamte Logistik: Nennen Sie uns bei der Buchung einfach Ihr Hotel, und Ihr Guide holt Sie an der Rezeption ab.')}</p>
+            <a href="https://maps.google.com/?q=Aghroud+Bensergao+Agadir+Morocco" target="_blank" rel="noreferrer" className="btn-outline">{L('Open in Google Maps', 'Ouvrir dans Google Maps', 'In Google Maps öffnen')}</a>
           </div>
           <div className="contact-map__map">
             <iframe title="Dar Souss Loisir" src="https://maps.google.com/maps?q=Aghroud+Bensergao+Agadir+Morocco&output=embed" width="100%" height="100%" style={{ border: 0 }} loading="lazy" allowFullScreen />

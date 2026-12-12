@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { X, Send, Loader } from 'lucide-react'
+import { useLang } from '../../i18n'
 import './ChatWidget.css'
 
 const SESSION_ID = `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
 
-const WELCOME = {
-  role: 'assistant',
-  content: 'Hello! I am the Dar Souss Loisir virtual assistant. Ask me anything about our camel ride experiences in Agadir.',
+const T = {
+  en: { welcome: 'Hello! I am the Dar Souss Loisir virtual assistant. Ask me anything about our camel ride experiences in Agadir.', name: 'AI Assistant', placeholder: 'Ask about our experiences...', foot: 'AI assistant · For bookings use', fail: 'The assistant is not available right now. Please contact us on WhatsApp.', open: 'Open AI assistant', close: 'Close assistant' },
+  fr: { welcome: 'Bonjour ! Je suis l’assistant virtuel de Dar Souss Loisir. Posez-moi vos questions sur nos balades à dos de dromadaire à Agadir.', name: 'Assistant IA', placeholder: 'Posez une question sur nos expériences...', foot: 'Assistant IA · Pour réserver, utilisez', fail: 'L’assistant n’est pas disponible pour le moment. Contactez-nous sur WhatsApp.', open: 'Ouvrir l’assistant IA', close: 'Fermer l’assistant' },
+  de: { welcome: 'Hallo! Ich bin der virtuelle Assistent von Dar Souss Loisir. Fragen Sie mich alles zu unseren Kameltouren in Agadir.', name: 'KI-Assistent', placeholder: 'Fragen Sie zu unseren Erlebnissen...', foot: 'KI-Assistent · Für Buchungen nutzen Sie', fail: 'Der Assistent ist gerade nicht verfügbar. Bitte kontaktieren Sie uns per WhatsApp.', open: 'KI-Assistent öffnen', close: 'Assistent schließen' },
 }
 
 // ── Robot SVG icon ────────────────────────────────────────────────────────────
@@ -35,8 +37,15 @@ function RobotIcon({ size = 24 }) {
 }
 
 export default function ChatWidget() {
+  const lang = useLang()
+  const t = T[lang]
   const [open, setOpen]         = useState(false)
-  const [messages, setMessages] = useState([WELCOME])
+  const [messages, setMessages] = useState([{ role: 'assistant', content: t.welcome, welcome: true }])
+
+  // switching language before chatting: show the welcome message in the new language
+  useEffect(() => {
+    setMessages(prev => (prev.length === 1 && prev[0].welcome ? [{ role: 'assistant', content: t.welcome, welcome: true }] : prev))
+  }, [lang])
   const [input, setInput]       = useState('')
   const [loading, setLoading]   = useState(false)
   const [error, setError]       = useState('')
@@ -65,16 +74,16 @@ export default function ChatWidget() {
       const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/agent/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next, session_id: SESSION_ID }),
+        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })), session_id: SESSION_ID }),
       })
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
-        throw new Error(d.detail || 'Something went wrong.')
+        throw new Error(typeof d.detail === 'string' ? d.detail : t.fail)
       }
       const data = await res.json()
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply }])
     } catch (err) {
-      setError(err.message || 'Could not reach the assistant. Please try again.')
+      setError(err instanceof SyntaxError || err instanceof TypeError ? t.fail : (err.message || t.fail))
     } finally {
       setLoading(false)
     }
@@ -87,7 +96,7 @@ export default function ChatWidget() {
   return (
     <>
       {/* Chat window */}
-      <div className={`cw ${open ? 'cw--open' : ''}`} role="dialog" aria-label="AI Assistant">
+      <div className={`cw ${open ? 'cw--open' : ''}`} role="dialog" aria-label={t.name}>
 
         {/* Header */}
         <div className="cw__header">
@@ -97,7 +106,7 @@ export default function ChatWidget() {
               <span className="cw__online" />
             </div>
             <div>
-              <p className="cw__name">AI Assistant</p>
+              <p className="cw__name">{t.name}</p>
               <p className="cw__sub">Dar Souss Loisir</p>
             </div>
           </div>
@@ -138,7 +147,7 @@ export default function ChatWidget() {
           <textarea
             ref={inputRef}
             className="cw__input"
-            placeholder="Ask about our experiences..."
+            placeholder={t.placeholder}
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={onKey}
@@ -154,7 +163,7 @@ export default function ChatWidget() {
         </div>
 
         <p className="cw__footer">
-          AI assistant · For bookings use{' '}
+          {t.foot}{' '}
           <a href="https://wa.me/212615726781" target="_blank" rel="noreferrer">WhatsApp</a>
         </p>
       </div>
@@ -163,7 +172,7 @@ export default function ChatWidget() {
       <button
         className={`cw__bubble ${open ? 'cw__bubble--open' : ''}`}
         onClick={() => setOpen(v => !v)}
-        aria-label={open ? 'Close assistant' : 'Open AI assistant'}
+        aria-label={open ? t.close : t.open}
       >
         {open ? <X size={20} /> : <RobotIcon size={24} />}
         {!open && <span className="cw__bubble-dot" />}
