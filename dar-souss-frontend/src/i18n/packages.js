@@ -3,9 +3,9 @@
 export const PACKAGE_TEXT = {
   sunset: {
     fr: {
-      name: 'Balade à dos de dromadaire au coucher du soleil',
+      name: 'Balade en dromadaire au coucher du soleil',
       tagline: 'L’expérience dans sa forme la plus pure',
-      shortDesc: 'Une balade de deux heures à dos de dromadaire à travers le village d’Aghroud, la forêt d’eucalyptus et l’embouchure du Souss Massa, avant un thé à la menthe au ranch.',
+      shortDesc: 'Environ 2 heures à dos de dromadaire autour d’Agadir : village d’Aghroud, forêt d’eucalyptus et embouchure du Souss Massa, puis thé à la menthe au ranch.',
       duration: '2 heures', time: 'Tous les jours à 18h30',
       includes: [
         'Prise en charge et retour à l’hôtel (centre-ville et côte d’Agadir uniquement)',
@@ -32,9 +32,9 @@ export const PACKAGE_TEXT = {
       ],
     },
     de: {
-      name: 'Kameltour bei Sonnenuntergang',
+      name: 'Kamelritt bei Sonnenuntergang',
       tagline: 'Das Erlebnis in seiner reinsten Form',
-      shortDesc: 'Eine zweistündige Kameltour durch das Dorf Aghroud, den Eukalyptuswald und bis zur Mündung des Souss Massa, danach Minztee auf der Ranch.',
+      shortDesc: 'Rund 2 Stunden auf dem Dromedar rund um Agadir: durch das Dorf Aghroud, den Eukalyptuswald und bis zur Mündung des Souss Massa, danach Minztee auf der Ranch.',
       duration: '2 Stunden', time: 'Täglich um 18:30 Uhr',
       includes: [
         'Abholung und Rückfahrt zum Hotel (nur Agadir-Zentrum und Küste)',
@@ -63,9 +63,9 @@ export const PACKAGE_TEXT = {
   },
   bbq: {
     fr: {
-      name: 'Balade en dromadaire et barbecue',
+      name: 'Balade en dromadaire et dîner barbecue',
       tagline: 'La soirée nomade complète',
-      shortDesc: 'Toute la balade au coucher du soleil, suivie d’un dîner barbecue préparé par le chef de la famille, qui cuisine depuis plus de 40 ans.',
+      shortDesc: 'La balade au coucher du soleil, suivie d’un dîner barbecue marocain préparé par le chef de la famille, qui cuisine depuis plus de 40 ans.',
       duration: '3 heures', time: 'Tous les jours à 18h30',
       includes: [
         'Tout ce qui est inclus dans la balade au coucher du soleil',
@@ -92,9 +92,9 @@ export const PACKAGE_TEXT = {
       ],
     },
     de: {
-      name: 'Kameltour mit Barbecue',
+      name: 'Kamelritt mit Barbecue-Abendessen',
       tagline: 'Der komplette nomadische Abend',
-      shortDesc: 'Die komplette Sonnenuntergangstour, danach ein Barbecue-Abendessen, zubereitet von unserem Familienkoch mit über 40 Jahren Erfahrung.',
+      shortDesc: 'Der Kamelritt bei Sonnenuntergang, danach ein marokkanisches Barbecue-Abendessen vom Familienkoch, der seit über 40 Jahren kocht.',
       duration: '3 Stunden', time: 'Täglich um 18:30 Uhr',
       includes: [
         'Alles aus der Sonnenuntergangstour',
@@ -123,9 +123,9 @@ export const PACKAGE_TEXT = {
   },
   couscous: {
     fr: {
-      name: 'Balade en dromadaire et couscous',
+      name: 'Balade en dromadaire et couscous marocain',
       tagline: 'La tradition dans l’assiette',
-      shortDesc: 'La balade au coucher du soleil, suivie d’un couscous marocain traditionnel à l’huile d’argan, préparé par le chef de la famille et servi au ranch.',
+      shortDesc: 'La balade au coucher du soleil, puis un couscous traditionnel à l’huile d’argan, préparé par la famille et servi au ranch.',
       duration: '3 heures', time: 'Tous les jours à 19h00',
       includes: [
         'Tout ce qui est inclus dans la balade au coucher du soleil',
@@ -149,9 +149,9 @@ export const PACKAGE_TEXT = {
       ],
     },
     de: {
-      name: 'Kameltour mit Couscous',
+      name: 'Kameltour mit marokkanischem Couscous',
       tagline: 'Tradition auf dem Teller',
-      shortDesc: 'Die Sonnenuntergangstour, danach ein traditioneller marokkanischer Couscous mit Arganöl, vom Familienkoch zubereitet und auf der Ranch serviert.',
+      shortDesc: 'Der Kamelritt bei Sonnenuntergang, danach ein traditioneller Couscous mit Arganöl, von der Familie zubereitet und auf der Ranch serviert.',
       duration: '3 Stunden', time: 'Täglich um 19:00 Uhr',
       includes: [
         'Alles aus der Sonnenuntergangstour',
@@ -177,9 +177,9 @@ export const PACKAGE_TEXT = {
   },
   cruise: {
     fr: {
-      name: 'Excursion à terre pour croisiéristes',
+      name: 'Excursion de croisière : balade en dromadaire',
       tagline: 'Organisée selon l’horaire de votre navire, avec une marge de temps',
-      shortDesc: 'Une excursion à dos de dromadaire flexible, pensée pour les horaires d’escale, avec costume nomade traditionnel pour les photos et un repas au ranch — planifiée avec une marge de temps avant le départ de votre navire.',
+      shortDesc: 'Une excursion à dos de dromadaire pour les escales à Agadir, organisée autour de l’horaire de votre navire avec une marge de temps, avec tenue nomade pour les photos et un repas au ranch.',
       duration: '~2 heures', time: 'Départs flexibles en journée, selon l’escale de votre navire',
       includes: [
         'Horaire organisé selon l’escale de votre navire',
@@ -203,9 +203,9 @@ export const PACKAGE_TEXT = {
       ],
     },
     de: {
-      name: 'Landausflug für Kreuzfahrtgäste',
+      name: 'Landausflug für Kreuzfahrer: Kamelritt',
       tagline: 'Passend zum Zeitplan Ihres Schiffes, mit Zeitpuffer',
-      shortDesc: 'Eine flexible Kameltour, abgestimmt auf die Liegezeiten von Kreuzfahrtschiffen, mit traditioneller Nomadenkleidung für Fotos und einer Mahlzeit auf der Ranch — mit Zeitpuffer vor der Abfahrt Ihres Schiffes geplant.',
+      shortDesc: 'Ein Kamelritt für Ihren Landgang in Agadir, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer, mit Nomadenkleidung für Fotos und einer Mahlzeit auf der Ranch.',
       duration: '~2 Stunden', time: 'Flexible Abfahrtszeiten tagsüber, passend zur Liegezeit Ihres Schiffes',
       includes: [
         'Zeitplanung passend zur Liegezeit Ihres Schiffes',

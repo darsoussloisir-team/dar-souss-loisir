@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom'
 import { useLang, useL, usePaths } from '../i18n'
-import { FAQ } from '../i18n/faq'
+import { getFaq } from '../i18n/faq'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import './Faq.css'
 import heroImg from '../assets/images/Group3.jpeg'
 
-// FAQ page (French / German only) - same look as the other pages
+// FAQ page for all three languages - same look as the other pages
 export default function Faq() {
   const lang = useLang()
   const L = useL()
   const P = usePaths()
   const ref = useScrollReveal()
-  const data = FAQ[lang] || FAQ.fr
+  const data = getFaq(lang)
   return (
     <>
       <section className="page-hero">

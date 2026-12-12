@@ -65,8 +65,8 @@ function Hero({ onBook }) {
         <div className="hero__meta">
           <span className="hero__line" /><span className="hero__meta-text">{L('Agadir, Morocco — Since 2005', 'Agadir, Maroc — Depuis 2005', 'Agadir, Marokko — Seit 2005')}</span><span className="hero__line" />
         </div>
-        <h1 className="hero__title">{L(<>Camel Rides in<br /><em>Agadir, Morocco</em></>, <>Balades à dos de dromadaire<br /><em>à Agadir, Maroc</em></>, <>Kameltouren in<br /><em>Agadir, Marokko</em></>)}</h1>
-        <p className="hero__sub">{L(<>A guided camel ride and a taste of nomadic life.<br />One memory that outlasts every other souvenir.</>, <>Une balade guidée à dos de dromadaire et un avant-goût de la vie nomade.<br />Un souvenir qui dure plus longtemps que n’importe quel objet acheté.</>, <>Eine geführte Kameltour und ein Hauch nomadischen Lebens.<br />Eine Erinnerung, die jedes Souvenir überdauert.</>)}</p>
+        <h1 className="hero__title">{L(<>Camel Rides in<br /><em>Agadir, Morocco</em></>, <>Balade à dos de dromadaire<br /><em>à Agadir</em></>, <>Kamelreiten<br /><em>in Agadir</em></>)}</h1>
+        <p className="hero__sub">{L(<>A guided camel ride and a taste of nomadic life.<br />One memory that outlasts every other souvenir.</>, <>Une sortie en famille ou entre amis, au rythme du dromadaire, avec une famille d’Agadir qui fait ce métier depuis 2005.<br />Village d’Aghroud, forêt d’eucalyptus et embouchure du Souss Massa.</>, <>Ein Kamelritt mit einer Familie aus Agadir, die seit 2005 Gäste begleitet.<br />Durch das Dorf Aghroud und den Eukalyptuswald bis zur Mündung des Souss Massa.</>)}</p>
         <div className="hero__actions">
           <button className="btn-primary" onClick={() => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' })}>
             <span>{L('Discover Our Experiences', 'Découvrir nos expériences', 'Unsere Erlebnisse entdecken')}</span>
@@ -115,7 +115,7 @@ function PackagesPreview({ onBook }) {
         <div className="packages-preview__header fade-up" ref={ref}>
           <span className="section-label">{L('Our Experiences', 'Nos expériences', 'Unsere Erlebnisse')}</span>
           <div className="divider-line" />
-          <h2>{L(<>Four ways to live<br /><em>the nomadic life</em></>, <>Quatre façons de vivre<br /><em>la vie nomade</em></>, <>Vier Wege, das<br /><em>Nomadenleben zu erleben</em></>)}</h2>
+          <h2>{L(<>Four ways to live<br /><em>the nomadic life</em></>, <>Quatre façons de profiter<br /><em>d’une balade en dromadaire</em></>, <>Vier Möglichkeiten für<br /><em>Ihren Kamelritt in Agadir</em></>)}</h2>
         </div>
         <div className="pkg-grid">
           {PACKAGES.map((pkg, i) => <PkgCard key={pkg.id} pkg={pkg} delay={i} onBook={onBook} />)}
@@ -173,8 +173,8 @@ function StoryStrip() {
         <h2 style={{ color: 'var(--sand-50)' }}>{L(<>{YEARS_OF_EXPERIENCE} years of<br /><em style={{ color: 'var(--terra-400)' }}>one singular craft</em></>, <>{YEARS_OF_EXPERIENCE} ans consacrés<br /><em style={{ color: 'var(--terra-400)' }}>à un seul métier</em></>, <>{YEARS_OF_EXPERIENCE} Jahre für<br /><em style={{ color: 'var(--terra-400)' }}>ein einziges Handwerk</em></>)}</h2>
         <p style={{ color: 'var(--sand-300)', marginBottom: '2rem' }}>
           {L(`We do nothing but camel rides. We have been doing this since 2005, we know this land, these animals, and what genuine hospitality looks like. One tourist per camel. No craft shops. No pressure. Just the Souss, the light, and your guide.`,
-             `Nous ne faisons que des balades à dos de dromadaire, et ce depuis 2005. Nous connaissons cette terre, ces animaux et ce que signifie une vraie hospitalité. Un dromadaire par adulte. Pas de boutiques d’artisanat. Pas de pression. Seulement le Souss, la lumière et votre guide.`,
-             `Wir bieten nichts anderes als Kameltouren an, und das seit 2005. Wir kennen dieses Land, diese Tiere und echte Gastfreundschaft. Ein Dromedar pro Erwachsenem. Keine Souvenirläden. Kein Druck. Nur der Souss, das Licht und Ihr Guide.`)}
+             `Chez nous, une seule activité : la balade à dos de dromadaire, proposée depuis 2005 autour d’Aghroud, près d’Agadir. Un dromadaire par adulte, aucun arrêt dans une boutique, aucune pression : le paysage, la lumière du soir et votre guide.`,
+             `Wir machen nur eines: Kamelritte. Seit 2005 begleiten wir Gäste rund um Aghroud bei Agadir. Ein Dromedar pro Erwachsenem, keine Verkaufsstopps, kein Druck – nur Landschaft, Abendlicht und Ihr Guide.`)}
         </p>
         <Link to={P.about} className="btn-outline-light">{L('Our Full Story', 'Notre histoire complète', 'Unsere ganze Geschichte')}</Link>
       </div>

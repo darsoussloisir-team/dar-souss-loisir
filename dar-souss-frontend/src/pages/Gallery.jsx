@@ -100,7 +100,7 @@ export default function Gallery() {
         <div className="container page-hero__content">
           <span className="section-label page-hero__label">{L('Photo Gallery', 'Galerie photos', 'Fotogalerie')}</span>
           <div className="divider-line" />
-          <h1 className="page-hero__title">{L(<>The Experience<br /><em>in Pictures</em></>, <>L’expérience<br /><em>en images</em></>, <>Das Erlebnis<br /><em>in Bildern</em></>)}</h1>
+          <h1 className="page-hero__title">{L(<>Camel rides in Agadir<br /><em>in pictures</em></>, <>Balades en dromadaire<br /><em>à Agadir en images</em></>, <>Kamelreiten in Agadir<br /><em>in Bildern</em></>)}</h1>
         </div>
       </section>
 

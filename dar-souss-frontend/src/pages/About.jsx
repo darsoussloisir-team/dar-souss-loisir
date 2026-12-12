@@ -55,7 +55,7 @@ function PageHero() {
         <span className="section-label page-hero__label">{L('Our Story', 'Notre histoire', 'Über uns')}</span>
         <div className="divider-line" />
         <h1 className="page-hero__title">{L(<>{ABOUT_YEARS} years of<br /><em>one singular craft</em></>, <>{ABOUT_YEARS} ans consacrés<br /><em>à un seul métier</em></>, <>{ABOUT_YEARS} Jahre für<br /><em>ein einziges Handwerk</em></>)}</h1>
-        <p className="page-hero__sub">{L('We do nothing but camel rides. We have done so since 2005 and we intend to keep doing so.', 'Nous ne faisons que des balades à dos de dromadaire. C’est ainsi depuis 2005 et nous comptons bien continuer.', 'Wir bieten nichts anderes als Kameltouren an. Das tun wir seit 2005 und das soll auch so bleiben.')}</p>
+        <p className="page-hero__sub">{L('A family-run camel ride business in Agadir. We do nothing else, and we have done it since 2005.', 'Une entreprise familiale d’Agadir, spécialisée dans la balade à dos de dromadaire depuis 2005. Rien d’autre, et c’est voulu.', 'Ein Familienbetrieb aus Agadir, der sich seit 2005 ganz auf den Kamelritt konzentriert. Mehr machen wir nicht, und das mit Absicht.')}</p>
       </div>
     </section>
   )

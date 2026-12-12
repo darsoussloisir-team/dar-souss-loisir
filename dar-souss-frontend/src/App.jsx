@@ -56,6 +56,7 @@ export default function App() {
               <Route key={`${lang}-${id}`} path={ROUTES[key][lang]} element={<ExperienceDetail packageId={id} />} />
             )),
           ])}
+          <Route path={ROUTES.faq.en} element={<Faq />} />
           <Route path={ROUTES.faq.fr} element={<Faq />} />
           <Route path={ROUTES.faq.de} element={<Faq />} />
           <Route path="/fr/*" element={<Navigate to="/fr/" replace />} />

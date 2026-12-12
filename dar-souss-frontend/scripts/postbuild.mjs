@@ -20,13 +20,13 @@ function alternates(page) {
 
 function render(lang, page) {
   let html = template.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
-  if (lang !== 'en') {
+  {
     const { title, description } = SEO[lang][page]
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`)
   }
   const canonical = `<link rel="canonical" href="${abs(ROUTES[page][lang])}" />`
-  const og = lang !== 'en' ? `\n    <meta property="og:title" content="${esc(SEO[lang][page].title)}" />\n    <meta property="og:description" content="${esc(SEO[lang][page].description)}" />\n    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'de_DE'}" />` : ''
+  const og = `\n    <meta property="og:title" content="${esc(SEO[lang][page].title)}" />\n    <meta property="og:description" content="${esc(SEO[lang][page].description)}" />\n    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : lang === 'de' ? 'de_DE' : 'en_US'}" />`
   return html.replace('</head>', `    ${canonical}\n    ${alternates(page)}${og}\n  </head>`)
 }
 

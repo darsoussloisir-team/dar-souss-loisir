@@ -19,7 +19,7 @@ export default function Contact() {
         <div className="container page-hero__content">
           <span className="section-label page-hero__label">{L('Get in Touch', 'Nous contacter', 'Kontakt aufnehmen')}</span>
           <div className="divider-line" />
-          <h1 className="page-hero__title">{L(<>We are here<br /><em>to help</em></>, <>Nous sommes là<br /><em>pour vous aider</em></>, <>Wir sind<br /><em>für Sie da</em></>)}</h1>
+          <h1 className="page-hero__title">{L(<>Book a camel ride<br /><em>in Agadir</em></>, <>Réserver une balade<br /><em>en dromadaire à Agadir</em></>, <>Kamelritt in Agadir<br /><em>buchen</em></>)}</h1>
           <p className="page-hero__sub">{L('Questions about our experiences, availability, or anything else — we reply within a few hours.', 'Une question sur nos expériences, les disponibilités ou autre chose ? Nous répondons en quelques heures.', 'Fragen zu unseren Erlebnissen, zur Verfügbarkeit oder zu etwas anderem? Wir antworten innerhalb weniger Stunden.')}</p>
         </div>
       </section>

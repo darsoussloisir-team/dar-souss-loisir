@@ -20,7 +20,7 @@ export default function ExperiencesIndex() {
         <div className="container page-hero__content">
           <span className="section-label page-hero__label">{L('What We Offer', 'Ce que nous proposons', 'Unser Angebot')}</span>
           <div className="divider-line" />
-          <h1 className="page-hero__title">{L('Our Experiences', 'Nos expériences', 'Unsere Erlebnisse')}</h1>
+          <h1 className="page-hero__title">{L(<>Camel Ride Experiences<br /><em>in Agadir</em></>, <>Nos balades en dromadaire<br /><em>à Agadir</em></>, <>Unsere Kamelritte<br /><em>in Agadir</em></>)}</h1>
           <p className="page-hero__sub">{L('Four ways to experience the Souss countryside near Agadir. All include a professional guide and one camel per adult. Hotel pickup covers Agadir city centre and coast hotels; for the cruise excursion, the port transfer is arranged separately.', 'Quatre façons de découvrir la campagne du Souss près d’Agadir. Toutes incluent un guide professionnel et un dromadaire par adulte. La prise en charge couvre les hôtels du centre d’Agadir et de la côte ; pour l’excursion de croisière, le transfert depuis le port est organisé séparément.', 'Vier Möglichkeiten, die Landschaft des Souss bei Agadir zu erleben. Alle beinhalten einen professionellen Guide und ein Dromedar pro Erwachsenem. Die Abholung gilt für Hotels in Agadir-Zentrum und an der Küste; beim Kreuzfahrtausflug wird der Transfer vom Hafen separat organisiert.')}</p>
         </div>
       </section>

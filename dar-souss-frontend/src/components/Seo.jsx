@@ -14,7 +14,7 @@ export default function Seo() {
     const lang = hit?.lang || (pathname.startsWith('/fr') ? 'fr' : pathname.startsWith('/de') ? 'de' : 'en')
     document.documentElement.lang = lang
 
-    const text = hit && lang !== 'en' ? SEO[lang][hit.page] : null
+    const text = hit ? SEO[lang][hit.page] : null
     document.title = text ? text.title : EN_TITLE
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta) }
