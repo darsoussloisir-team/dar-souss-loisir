@@ -90,9 +90,9 @@ function DescSection({ pkg }) {
            `Ihr Guide holt Sie an der Hotelrezeption in Agadir ab. Nach rund zehn Minuten Fahrt erreichen Sie unsere Ranch in Aghroud Bensergao, wo er Ihnen Ihr Dromedar vorstellt: zahm, ruhig und für die ganze Tour allein Ihres.`)}
       </p>
       <p className="det-desc">
-        {L(`From the ranch you will cross the village of Aghroud, pass through an eucalyptus forest, and arrive at the mouth of the Souss Massa River — a major bird sanctuary. Depending on the tide, you may spot flamingos and migratory birds. Your guide will photograph the sunset for you on your own device.`,
-           `La balade traverse le village d’Aghroud, puis une forêt d’eucalyptus, avant de rejoindre l’embouchure du Souss Massa, un site réputé pour ses oiseaux. Selon la marée, vous pouvez y voir des flamants roses et des oiseaux migrateurs. Au coucher du soleil, votre guide prend les photos avec votre propre téléphone ou appareil.`,
-           `Der Weg führt durch das Dorf Aghroud und einen Eukalyptuswald zur Mündung des Souss Massa, einem bekannten Vogelschutzgebiet. Je nach Gezeiten sehen Sie dort Flamingos und Zugvögel. Zum Sonnenuntergang fotografiert Ihr Guide Sie mit Ihrem eigenen Handy oder Fotoapparat.`)}
+        {L(`From the ranch you will cross the village of Aghroud, pass through a eucalyptus forest, and arrive at the mouth of the Souss Massa River, known for its birdlife. Depending on the tide and the day, you may be able to spot flamingos or migratory birds. Your guide will photograph the sunset for you on your own device.`,
+           `La balade traverse le village d’Aghroud, puis une forêt d’eucalyptus, avant de rejoindre l’embouchure du Souss Massa, connue pour ses oiseaux. Selon la marée et le jour, vous pourrez peut-être observer des flamants roses ou des oiseaux migrateurs. Votre guide prend les photos du coucher de soleil avec votre propre téléphone ou appareil.`,
+           `Der Weg führt durch das Dorf Aghroud und einen Eukalyptuswald zur Mündung des Souss Massa, die für ihre Vogelwelt bekannt ist. Je nach Gezeiten und Tag können Sie mit etwas Glück Flamingos oder Zugvögel beobachten. Zum Sonnenuntergang fotografiert Ihr Guide Sie mit Ihrem eigenen Handy oder Fotoapparat.`)}
       </p>
       {pkg.id !== 'cruise' && (
         <p className="det-desc">

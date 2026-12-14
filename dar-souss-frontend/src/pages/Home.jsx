@@ -74,7 +74,7 @@ function Hero({ onBook }) {
           <a href={`https://wa.me/212615726781?text=${encodeURIComponent(L('Hello, I would like to book a camel ride.', 'Bonjour, je souhaite réserver une balade à dos de dromadaire.', 'Hallo, ich möchte eine Kameltour buchen.'))}`} target="_blank" rel="noreferrer" className="btn-outline-light">{L('Book via WhatsApp', 'Réserver sur WhatsApp', 'Per WhatsApp buchen')}</a>
         </div>
         <div className="hero__stats">
-          {[[YEARS_OF_EXPERIENCE, L('Years of Experience', 'Ans d’expérience', 'Jahre Erfahrung')], ['1', L('Camel per Guest', 'Dromadaire par adulte', 'Dromedar pro Erwachsenem')], ['15', L('Max Guests per Tour', 'Voyageurs max. par balade', 'Max. Gäste pro Tour')]].map(([n, l], i) => (
+          {[[YEARS_OF_EXPERIENCE, L('Years of Experience', 'Ans d’expérience', 'Jahre Erfahrung')], ['1', L('Camel per Adult', 'Dromadaire par adulte', 'Dromedar pro Erwachsenem')], ['15', L('Max Guests per Tour', 'Voyageurs max. par balade', 'Max. Gäste pro Tour')]].map(([n, l], i) => (
             <div key={i} className="hero__stat-wrap">
               {i > 0 && <div className="hero__stat-div" />}
               <div className="hero__stat"><span className="hero__stat-n">{n}</span><span className="hero__stat-l">{l}</span></div>

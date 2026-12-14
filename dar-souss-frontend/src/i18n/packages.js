@@ -13,7 +13,7 @@ export const PACKAGE_TEXT = {
         'Un dromadaire par adulte (les enfants de moins de 12 ans partagent avec un parent)',
         'Traversée du village d’Aghroud Bensergao',
         'Passage par la forêt d’eucalyptus',
-        'Arrêt à l’embouchure du Souss Massa — observation des flamants roses',
+        'Arrêt à l’embouchure du Souss Massa — observation possible de flamants roses et d’oiseaux migrateurs, selon la marée et le jour',
         'Photos du coucher de soleil avec votre guide',
         'Thé à la menthe et gâteaux marocains au retour',
         'Eau en bouteille',
@@ -42,7 +42,7 @@ export const PACKAGE_TEXT = {
         'Ein Dromedar pro Erwachsenem (Kinder unter 12 Jahren reiten mit einem Elternteil)',
         'Durchquerung des Dorfes Aghroud Bensergao',
         'Weg durch den Eukalyptuswald',
-        'Halt an der Mündung des Souss Massa — Flamingos beobachten',
+        'Halt an der Mündung des Souss Massa — mit etwas Glück Flamingos und Zugvögel, je nach Gezeiten und Tag',
         'Sonnenuntergangsfotos mit Ihrem Guide',
         'Minztee und marokkanisches Gebäck nach der Tour',
         'Wasser in Flaschen',
@@ -179,15 +179,14 @@ export const PACKAGE_TEXT = {
     fr: {
       name: 'Excursion de croisière : balade en dromadaire',
       tagline: 'Organisée selon l’horaire de votre navire, avec une marge de temps',
-      shortDesc: 'Une excursion à dos de dromadaire pour les escales à Agadir, organisée autour de l’horaire de votre navire avec une marge de temps, avec tenue nomade pour les photos et un repas au ranch.',
+      shortDesc: 'Une excursion à dos de dromadaire pour les escales à Agadir, organisée autour de l’horaire de votre navire avec une marge de temps, avec tenue nomade pour les photos et thé marocain avec pâtisseries au ranch.',
       duration: 'Durée confirmée à la réservation', time: 'Départ organisé selon l’escale de votre navire',
       includes: [
         'Horaire organisé selon l’escale de votre navire',
         'Guide dromadaire professionnel pendant toute la balade',
         'Un dromadaire par adulte (les enfants de moins de 12 ans partagent avec un parent)',
         'Costume nomade traditionnel — prêté pour les photos (tunique et foulard)',
-        'Café, thé et collations',
-        'Un repas au ranch',
+        'Thé marocain et pâtisseries au ranch (repas non inclus)',
         'Nous planifions en fonction de l’heure de départ de votre navire (les formalités portuaires et la circulation ne dépendent pas de nous)',
       ],
       excludes: [
@@ -205,15 +204,14 @@ export const PACKAGE_TEXT = {
     de: {
       name: 'Landausflug für Kreuzfahrer: Kamelritt',
       tagline: 'Passend zum Zeitplan Ihres Schiffes, mit Zeitpuffer',
-      shortDesc: 'Ein Kamelritt für Ihren Landgang in Agadir, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer, mit Nomadenkleidung für Fotos und einer Mahlzeit auf der Ranch.',
+      shortDesc: 'Ein Kamelritt für Ihren Landgang in Agadir, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer, mit Nomadenkleidung für Fotos sowie marokkanischem Tee und Gebäck auf der Ranch.',
       duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrt passend zur Liegezeit Ihres Schiffes',
       includes: [
         'Zeitplanung passend zur Liegezeit Ihres Schiffes',
         'Professioneller Kamelführer während der gesamten Tour',
         'Ein Dromedar pro Erwachsenem (Kinder unter 12 Jahren reiten mit einem Elternteil)',
         'Traditionelle Nomadenkleidung — für Fotos geliehen (Tunika und Kopftuch)',
-        'Kaffee, Tee und Snacks',
-        'Eine Mahlzeit auf der Ranch',
+        'Marokkanischer Tee und Gebäck auf der Ranch (Mahlzeit nicht inklusive)',
         'Wir planen nach der Abfahrtszeit Ihres Schiffes (Hafenformalitäten und Verkehr liegen außerhalb unseres Einflusses)',
       ],
       excludes: [

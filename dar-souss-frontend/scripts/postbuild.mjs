@@ -18,6 +18,36 @@ function alternates(page) {
   return tags.join('\n    ')
 }
 
+
+// Truthful business data only: no opening hours, no ratings, no invented profiles.
+function businessData(lang) {
+  const description = {
+    en: 'Family-run camel rides in Agadir, Morocco, since 2005.',
+    fr: 'Balades à dos de dromadaire à Agadir, entreprise familiale depuis 2005.',
+    de: 'Kameltouren in Agadir, Familienbetrieb seit 2005.',
+  }[lang]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${SITE_URL}/#business`,
+    name: 'Dar Souss Loisir',
+    url: `${SITE_URL}/`,
+    description,
+    telephone: '+212615726781',
+    email: 'darsouss@gmail.com',
+    image: [`${abs('/og-image.jpg')}`],
+    logo: `${abs('/web-app-manifest-512x512.png')}`,
+    foundingDate: '2005',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Aghroud Village, Bensergao',
+      addressLocality: 'Agadir',
+      addressCountry: 'MA',
+    },
+    areaServed: { '@type': 'City', name: 'Agadir' },
+  }
+}
+
 function render(lang, page) {
   let html = template.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
   {
@@ -26,7 +56,25 @@ function render(lang, page) {
     html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`)
   }
   const canonical = `<link rel="canonical" href="${abs(ROUTES[page][lang])}" />`
-  const og = `\n    <meta property="og:title" content="${esc(SEO[lang][page].title)}" />\n    <meta property="og:description" content="${esc(SEO[lang][page].description)}" />\n    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : lang === 'de' ? 'de_DE' : 'en_US'}" />`
+  const meta = SEO[lang][page]
+  const imageAlt = { en: 'Camel ride at sunset in Agadir', fr: 'Balade à dos de dromadaire au coucher du soleil à Agadir', de: 'Kameltour bei Sonnenuntergang in Agadir' }[lang]
+  const og = `
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dar Souss Loisir" />
+    <meta property="og:url" content="${abs(ROUTES[page][lang])}" />
+    <meta property="og:title" content="${esc(meta.title)}" />
+    <meta property="og:description" content="${esc(meta.description)}" />
+    <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : lang === 'de' ? 'de_DE' : 'en_US'}" />
+    <meta property="og:image" content="${abs('/og-image.jpg')}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(imageAlt)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(meta.title)}" />
+    <meta name="twitter:description" content="${esc(meta.description)}" />
+    <meta name="twitter:image" content="${abs('/og-image.jpg')}" />
+    <meta name="twitter:image:alt" content="${esc(imageAlt)}" />
+    <script type="application/ld+json">${JSON.stringify(businessData(lang)).replace(/</g, '\\u003c')}</script>`
   return html.replace('</head>', `    ${canonical}\n    ${alternates(page)}${og}\n  </head>`)
 }
 

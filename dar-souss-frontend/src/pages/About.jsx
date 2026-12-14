@@ -92,9 +92,9 @@ function Story() {
                  `Dar Souss Loisir entstand aus einer einfachen Überzeugung: Reisende verdienen eine echte Begegnung mit dem Nomadenleben — keine Zwei-Minuten-Fotogelegenheit auf einem müden Tier, umringt von Verkäufern.`)}
             </p>
             <p>
-              {L(`From our ranch in Aghroud Bensergao, we take you through the village, across a eucalyptus forest, and down to the mouth of the Souss Massa River — one of Morocco's most important bird sanctuaries and, depending on the tide, home to flocks of flamingos and migratory birds.`,
-                 `Depuis notre ranch d’Aghroud Bensergao, nous vous emmenons à travers le village, puis la forêt d’eucalyptus, jusqu’à l’embouchure du Souss Massa, l’un des sanctuaires d’oiseaux les plus importants du Maroc où, selon la marée, vivent des groupes de flamants roses et d’oiseaux migrateurs.`,
-                 `Von unserer Ranch in Aghroud Bensergao führen wir Sie durch das Dorf, durch einen Eukalyptuswald und hinunter zur Mündung des Souss Massa — eines der wichtigsten Vogelschutzgebiete Marokkos, in dem je nach Gezeiten Flamingos und Zugvögel zu sehen sind.`)}
+              {L(`From our ranch in Aghroud Bensergao, we take you through the village, across a eucalyptus forest, and down to the mouth of the Souss Massa River, known for its birdlife. Depending on the tide and the day, you may spot flamingos or migratory birds.`,
+                 `Depuis notre ranch d’Aghroud Bensergao, nous vous emmenons à travers le village, puis la forêt d’eucalyptus, jusqu’à l’embouchure du Souss Massa, connue pour ses oiseaux. Selon la marée et le jour, vous pourrez peut-être observer des flamants roses ou des oiseaux migrateurs.`,
+                 `Von unserer Ranch in Aghroud Bensergao führen wir Sie durch das Dorf, durch einen Eukalyptuswald und hinunter zur Mündung des Souss Massa, die für ihre Vogelwelt bekannt ist. Je nach Gezeiten und Tag können Sie mit etwas Glück Flamingos oder Zugvögel beobachten.`)}
             </p>
             <p>
               {L(`After ${ABOUT_YEARS} years, our approach remains unchanged: one camel per adult (children under 12 share with a parent), a maximum of fifteen guests per tour, no upselling, and a guide who knows every stretch of this land by name. What follows the ride — mint tea, couscous, or a full barbecue — is prepared by a family member who has been cooking Moroccan food for over four decades.`,
