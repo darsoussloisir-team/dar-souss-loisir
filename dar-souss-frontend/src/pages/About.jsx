@@ -128,8 +128,8 @@ function Pillars() {
       title: L('Animal Welfare', 'Bien-être animal', 'Tierwohl'),
       body: L('Our dromedaries are domestic, calm, and well cared for. We limit group sizes so the animals are never overworked. Tours are cancelled in rain — flat-footed camels slip.', 'Nos dromadaires sont domestiques, calmes et bien soignés. Nous limitons la taille des groupes pour ne jamais surmener les animaux. Les balades sont annulées en cas de pluie : les dromadaires glissent sur sol mouillé.', 'Unsere Dromedare sind zahm, ruhig und gut versorgt. Wir begrenzen die Gruppengröße, damit die Tiere nie überlastet werden. Bei Regen werden die Touren abgesagt — Kamele rutschen auf nassem Boden aus.') },
     { num: '06',
-      title: L('Punctual Pickup', 'Prise en charge ponctuelle', 'Pünktliche Abholung'),
-      body: L('Your guide meets you at your hotel reception with your reservation visible. The drive to the ranch is ten minutes. We have never left anyone waiting.', 'Votre guide vous retrouve à la réception de votre hôtel avec votre réservation en main. Le trajet jusqu’au ranch dure dix minutes. Nous n’avons jamais laissé personne attendre.', 'Ihr Guide holt Sie mit sichtbarer Reservierung an der Hotelrezeption ab. Die Fahrt zur Ranch dauert zehn Minuten. Wir haben noch nie jemanden warten lassen.') },
+      title: L('Clear Pickup', 'Une prise en charge claire', 'Klare Abholung'),
+      body: L('If you stay at one of the relevant Agadir hotels, your guide meets you at reception with your reservation visible. The drive to the ranch is about ten minutes. Cruise passengers are picked up separately from the port.', 'Si vous séjournez dans l’un des hôtels d’Agadir concernés, votre guide vous retrouve à la réception avec votre réservation en main. Le trajet jusqu’au ranch dure environ dix minutes. Les croisiéristes sont pris en charge séparément au port.', 'Wenn Sie in einem der betreffenden Hotels in Agadir wohnen, holt Ihr Guide Sie mit sichtbarer Reservierung an der Rezeption ab. Die Fahrt zur Ranch dauert etwa zehn Minuten. Kreuzfahrtgäste werden separat am Hafen abgeholt.') },
   ]
   return (
     <section className="pillars">

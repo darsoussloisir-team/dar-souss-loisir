@@ -49,7 +49,7 @@ export const PACKAGES = [
     heroImage: image13,
     cardImage: image13,
     includes: [
-      'Hotel pickup & drop-off (Agadir city centre and coast only)',
+      'Transport from and back to the relevant Agadir hotels (city centre and Agadir coast only)',
       'Professional camel guide throughout',
       'One camel per adult (children under 12 share with a parent)',
       'Crossing of Aghroud Bensergao village',
@@ -178,7 +178,7 @@ export const PACKAGES = [
     'We plan around your ship\'s departure time (port formalities and traffic are outside our control)',
   ],
   excludes: [
-    'Port-to-ranch transfer (arranged on request — flat rate paid on arrival, not commissioned)',
+    'Round-trip taxi between Agadir port and the ranch: €30 per vehicle, paid directly to the driver (not included in the excursion price)',
   ],
   healthNotes: [
     'Not wheelchair accessible',

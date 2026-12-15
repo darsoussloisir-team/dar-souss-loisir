@@ -85,7 +85,11 @@ function DescSection({ pkg }) {
       <div className="divider-line" />
       <p className="det-desc">{pkg.shortDesc}</p>
       <p className="det-desc">
-        {L(`Your guide meets you at your hotel reception in Agadir. The drive to our ranch in Aghroud Bensergao takes approximately ten minutes. Once at the ranch, your camel guide introduces you to your dromedary — domestic, calm, and yours alone for the ride.`,
+        {pkg.id === 'cruise'
+          ? L(`A round-trip taxi between Agadir port and our ranch in Aghroud Bensergao can be arranged separately. It costs €30 per vehicle, is paid directly to the driver, and is not included in the excursion price. At the ranch, your camel guide introduces you to your dromedary: domestic and calm.`,
+              `Un taxi aller-retour peut être organisé séparément entre le port d’Agadir et notre ranch d’Aghroud Bensergao. Il coûte 30 € par véhicule, payé directement au chauffeur, et n’est pas inclus dans le prix de l’excursion. Au ranch, votre guide vous présente votre dromadaire : un animal domestique et calme.`,
+              `Ein Taxi hin und zurück zwischen dem Hafen von Agadir und unserer Ranch in Aghroud Bensergao kann separat organisiert werden. Es kostet 30 € pro Fahrzeug, wird direkt beim Fahrer bezahlt und ist nicht im Ausflugspreis enthalten. Auf der Ranch stellt Ihnen Ihr Kamelführer Ihr Dromedar vor: zahm und ruhig.`)
+          : L(`Your guide meets you at your hotel reception in Agadir. The drive to our ranch in Aghroud Bensergao takes approximately ten minutes. Once at the ranch, your camel guide introduces you to your dromedary — domestic, calm, and yours alone for the ride.`,
            `Votre guide vous retrouve à la réception de votre hôtel à Agadir. Dix minutes de route plus tard, vous arrivez à notre ranch d’Aghroud Bensergao, où il vous présente votre dromadaire : un animal domestique et calme, qui sera le vôtre pendant toute la balade.`,
            `Ihr Guide holt Sie an der Hotelrezeption in Agadir ab. Nach rund zehn Minuten Fahrt erreichen Sie unsere Ranch in Aghroud Bensergao, wo er Ihnen Ihr Dromedar vorstellt: zahm, ruhig und für die ganze Tour allein Ihres.`)}
       </p>
@@ -111,9 +115,9 @@ function DescSection({ pkg }) {
       )}
       {pkg.id === 'cruise' && (
         <p className="det-desc">
-          {L(`We know port time is tight. Rather than a fixed departure slot, we schedule your ride around your ship's arrival and all-aboard time and build in a time margin. Port formalities, traffic and changes to the ship's plans are outside our control, so please tell us your all-aboard time when you book. If you'd like us to arrange your transfer from the port, just ask — it's a flat rate paid directly to the driver and is not part of the tour price.`,
-             `Quand on est en escale, chaque heure compte. Nous ne proposons donc pas de créneau fixe : la balade est organisée autour de l’heure d’arrivée de votre navire et de l’heure de rembarquement, avec une marge de temps. Nous ne maîtrisons toutefois ni les formalités portuaires, ni la circulation, ni les changements de programme du navire. Si vous souhaitez un transfert depuis le port, demandez-le lors de la réservation : c’est un tarif fixe, réglé directement au chauffeur et séparé du prix de l’excursion.`,
-             `Beim Landgang zählt jede Stunde. Deshalb gibt es bei uns keinen festen Starttermin: Wir planen die Tour rund um die Ankunft Ihres Schiffes und die Alle-an-Bord-Zeit und lassen einen Zeitpuffer. Hafenformalitäten, Verkehr oder Änderungen im Schiffsprogramm können wir allerdings nicht beeinflussen. Wenn Sie einen Transfer vom Hafen möchten, fragen Sie bei der Buchung: Er wird zum Festpreis direkt beim Fahrer bezahlt und ist nicht im Tourpreis enthalten.`)}
+          {L(`We know port time is tight. Rather than a fixed departure slot, we organise your ride around your ship's arrival, disembarkation, port formalities, all-aboard time and traffic, and build in a time margin. These things are outside our control, so please tell us your all-aboard time when you book.`,
+             `Quand on est en escale, chaque heure compte. Nous ne proposons donc pas de créneau fixe : la balade est organisée selon l’arrivée du navire, le débarquement, les formalités portuaires, l’heure de rembarquement et la circulation, avec une marge de temps. Ces éléments ne dépendent pas de nous : indiquez-nous votre heure de rembarquement lors de la réservation.`,
+             `Beim Landgang zählt jede Stunde. Deshalb gibt es keinen festen Starttermin: Wir planen die Tour nach Ankunft des Schiffes, Ausschiffung, Hafenformalitäten, Alle-an-Bord-Zeit und Verkehr und lassen einen Zeitpuffer. Das liegt nicht in unserer Hand; nennen Sie uns daher bei der Buchung Ihre Alle-an-Bord-Zeit.`)}
         </p>
       )}
     </div>
@@ -201,7 +205,7 @@ function PricingCard({ pkg, onBook }) {
       </a>
       <p className="det-card__note">
         {pkg.id === 'cruise'
-          ? L(`Max ${pkg.maxGuests} guests per tour. Port transfer arranged and paid separately.`, `${pkg.maxGuests} voyageurs maximum par balade. Transfert depuis le port organisé et réglé séparément.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Hafentransfer separat organisiert und bezahlt.`)
+          ? L(`Max ${pkg.maxGuests} guests per tour. Port taxi: €30 per vehicle, paid separately to the driver.`, `${pkg.maxGuests} voyageurs maximum par balade. Taxi depuis le port : 30 € par véhicule, réglé séparément au chauffeur.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Taxi vom Hafen: 30 € pro Fahrzeug, separat beim Fahrer zu bezahlen.`)
           : L(`Max ${pkg.maxGuests} guests per tour. Transport included from the relevant Agadir hotels only.`, `${pkg.maxGuests} voyageurs maximum par balade. Transport inclus uniquement depuis les hôtels d’Agadir concernés.`, `Max. ${pkg.maxGuests} Gäste pro Tour. Transport nur ab den betreffenden Hotels in Agadir inklusive.`)}
       </p>
     </div>

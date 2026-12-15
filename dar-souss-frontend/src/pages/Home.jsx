@@ -95,7 +95,7 @@ function TrustStrip() {
   return (
     <div id="trust" className="trust fade-up" ref={ref}>
       <div className="container trust__inner">
-        {[L('One camel per adult', 'Un dromadaire par adulte', 'Ein Dromedar pro Erwachsenem'), L('Hotel pickup from Agadir city centre and coast', 'Prise en charge à l’hôtel (centre d’Agadir et côte)', 'Hotelabholung in Agadir-Zentrum und an der Küste'), L('No shopping stops or hidden agendas', 'Aucun arrêt shopping imposé', 'Keine erzwungenen Shoppingstopps'), L(`Family-run for ${YEARS_OF_EXPERIENCE} years`, `Entreprise familiale depuis ${YEARS_OF_EXPERIENCE} ans`, `Seit ${YEARS_OF_EXPERIENCE} Jahren ein Familienbetrieb`)].map(t => (
+        {[L('One camel per adult', 'Un dromadaire par adulte', 'Ein Dromedar pro Erwachsenem'), L('Transport included from the relevant Agadir hotels', 'Transport inclus depuis les hôtels d’Agadir concernés', 'Transport inklusive ab den betreffenden Hotels in Agadir'), L('No shopping stops or hidden agendas', 'Aucun arrêt shopping imposé', 'Keine erzwungenen Shoppingstopps'), L(`Family-run for ${YEARS_OF_EXPERIENCE} years`, `Entreprise familiale depuis ${YEARS_OF_EXPERIENCE} ans`, `Seit ${YEARS_OF_EXPERIENCE} Jahren ein Familienbetrieb`)].map(t => (
           <div key={t} className="trust__item">
             <span className="trust__dot" />{t}
           </div>
@@ -172,7 +172,7 @@ function StoryStrip() {
         <div className="divider-line" />
         <h2 style={{ color: 'var(--sand-50)' }}>{L(<>{YEARS_OF_EXPERIENCE} years of<br /><em style={{ color: 'var(--terra-400)' }}>one singular craft</em></>, <>{YEARS_OF_EXPERIENCE} ans consacrés<br /><em style={{ color: 'var(--terra-400)' }}>à un seul métier</em></>, <>{YEARS_OF_EXPERIENCE} Jahre für<br /><em style={{ color: 'var(--terra-400)' }}>ein einziges Handwerk</em></>)}</h2>
         <p style={{ color: 'var(--sand-300)', marginBottom: '2rem' }}>
-          {L(`We do nothing but camel rides. We have been doing this since 2005, we know this land, these animals, and what genuine hospitality looks like. One tourist per camel. No craft shops. No pressure. Just the Souss, the light, and your guide.`,
+          {L(`We do nothing but camel rides. We have been doing this since 2005, we know this land, these animals, and what genuine hospitality looks like. One camel per adult (children under 12 share with a parent). No craft shops. No pressure. Just the Souss, the light, and your guide.`,
              `Chez nous, une seule activité : la balade à dos de dromadaire, proposée depuis 2005 autour d’Aghroud, près d’Agadir. Un dromadaire par adulte, aucun arrêt dans une boutique, aucune pression : le paysage, la lumière du soir et votre guide.`,
              `Wir machen nur eines: Kamelritte. Seit 2005 begleiten wir Gäste rund um Aghroud bei Agadir. Ein Dromedar pro Erwachsenem, keine Verkaufsstopps, kein Druck – nur Landschaft, Abendlicht und Ihr Guide.`)}
         </p>

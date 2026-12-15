@@ -24,9 +24,9 @@ export const ROUTES = {
 // not a word-for-word translation.
 export const SEO = {
   en: {
-    home:        { title: 'Camel Rides in Agadir | Sunset Camel Trek | Dar Souss Loisir', description: 'Family-run camel rides in Agadir since 2005: sunset camel trek, BBQ dinner or Moroccan couscous at our ranch. One camel per adult, hotel pickup from Agadir.' },
+    home:        { title: 'Camel Rides in Agadir | Sunset Camel Trek | Dar Souss Loisir', description: 'Family-run camel rides in Agadir since 2005: sunset camel trek, BBQ dinner or Moroccan couscous at our ranch. One camel per adult, transport from Agadir hotels.' },
     ride:        { title: 'Sunset Camel Ride in Agadir | Dar Souss Loisir', description: 'A guided camel trek through Aghroud village and a eucalyptus forest to the Souss Massa river mouth. Departure time adapts to the season and local sunset.' },
-    cruise:      { title: 'Agadir Cruise Excursion: Camel Ride | Dar Souss Loisir', description: 'A camel ride for cruise passengers in Agadir, planned around your ship’s schedule with a time margin. Port transfer arranged and paid separately.' },
+    cruise:      { title: 'Agadir Cruise Excursion: Camel Ride | Dar Souss Loisir', description: 'A camel ride for cruise passengers in Agadir, planned around your ship’s schedule with a time margin. Round-trip port taxi €30 per vehicle, paid separately.' },
     food:        { title: 'Camel Ride with Moroccan Couscous in Agadir | Dar Souss Loisir', description: 'Camel ride followed by a traditional couscous with argan oil, cooked by our family chef at the ranch. Departure time varies by season. Vegetarian on request.' },
     bbq:         { title: 'Camel Ride with BBQ Dinner in Agadir | Dar Souss Loisir', description: 'Camel trek followed by a Moroccan barbecue dinner at our ranch near Agadir. Departure time varies by season. Vegetarian option on request.' },
     about:       { title: 'Our Story: Family-Run Camel Rides in Agadir', description: 'A family business offering camel rides near Agadir since 2005. One camel per adult, no forced shopping stops, and food cooked by the family.' },
@@ -38,7 +38,7 @@ export const SEO = {
   fr: {
     home:        { title: 'Balade à dos de dromadaire à Agadir | Dar Souss Loisir', description: 'Balade à dos de dromadaire à Agadir avec une famille locale : coucher de soleil, thé à la menthe, couscous ou barbecue. Un dromadaire par adulte.' },
     ride:        { title: 'Balade en dromadaire au coucher du soleil | Agadir', description: 'Randonnée accompagnée à dos de dromadaire : village d’Aghroud, forêt d’eucalyptus, embouchure du Souss Massa. Départ adapté à la saison et au coucher du soleil.' },
-    cruise:      { title: 'Excursion de croisière à Agadir : balade en dromadaire', description: 'Excursion en escale à Agadir à dos de dromadaire, organisée selon l’horaire de votre navire avec une marge de temps. Transfert depuis le port réglé séparément.' },
+    cruise:      { title: 'Excursion de croisière à Agadir : balade en dromadaire', description: 'Excursion en escale à Agadir à dos de dromadaire, organisée selon l’horaire de votre navire avec une marge de temps. Taxi aller-retour depuis le port : 30 € par véhicule.' },
     food:        { title: 'Dromadaire et couscous marocain à Agadir | Dar Souss Loisir', description: 'Balade à dos de dromadaire puis couscous à l’huile d’argan préparé par la famille au ranch d’Aghroud. Horaire selon la saison, option végétarienne sur demande.' },
     bbq:         { title: 'Balade en dromadaire et dîner barbecue à Agadir', description: 'Balade à dos de dromadaire puis dîner barbecue marocain au ranch d’Aghroud. Horaire selon la saison, option végétarienne sur demande.' },
     about:       { title: 'Notre histoire | Balades en dromadaire à Agadir depuis 2005', description: 'Une entreprise familiale d’Agadir spécialisée dans la balade à dos de dromadaire. Un dromadaire par adulte, aucun arrêt shopping imposé, cuisine faite maison.' },
@@ -48,9 +48,9 @@ export const SEO = {
     contact:     { title: 'Réserver une balade en dromadaire à Agadir | Contact', description: 'Vérifiez les disponibilités d’une balade à dos de dromadaire à Agadir par WhatsApp, e-mail ou formulaire. Entreprise familiale, réponse en quelques heures.' },
   },
   de: {
-    home:        { title: 'Kamelreiten in Agadir | Kameltour bei Sonnenuntergang', description: 'Kamelritt in Agadir mit einer örtlichen Familie: Sonnenuntergang, Minztee, Couscous oder Barbecue. Ein Dromedar pro Erwachsenem, Hotelabholung in Agadir.' },
+    home:        { title: 'Kamelreiten in Agadir | Kameltour bei Sonnenuntergang', description: 'Kamelritt in Agadir mit einer örtlichen Familie: Sonnenuntergang, Minztee, Couscous oder Barbecue. Ein Dromedar pro Erwachsenem, Transport ab Hotels in Agadir.' },
     ride:        { title: 'Kamelritt bei Sonnenuntergang in Agadir | Kameltour', description: 'Begleiteter Kamelritt durch Aghroud und den Eukalyptuswald bis zur Mündung des Souss Massa. Startzeit je nach Jahreszeit und Sonnenuntergang, danach Minztee auf der Ranch.' },
-    cruise:      { title: 'Landausflug Agadir: Kameltour für Kreuzfahrer', description: 'Kreuzfahrt-Ausflug in Agadir auf dem Kamel, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer. Der Transfer vom Hafen wird separat bezahlt.' },
+    cruise:      { title: 'Landausflug Agadir: Kameltour für Kreuzfahrer', description: 'Kreuzfahrt-Ausflug in Agadir auf dem Kamel, geplant nach dem Zeitplan Ihres Schiffes mit Zeitpuffer. Taxi hin und zurück ab Hafen: 30 € pro Fahrzeug, separat zu zahlen.' },
     food:        { title: 'Kameltour mit marokkanischem Abendessen in Agadir', description: 'Kamelritt mit anschließendem Couscous mit Arganöl, vom Familienkoch auf der Ranch in Aghroud zubereitet. Startzeit je nach Jahreszeit, vegetarisch auf Anfrage.' },
     bbq:         { title: 'Kamelritt mit Barbecue-Abendessen in Agadir', description: 'Kamelritt und danach ein marokkanisches Grillabendessen auf der Ranch in Aghroud. Startzeit je nach Jahreszeit, vegetarisch auf Anfrage.' },
     about:       { title: 'Über uns | Kameltouren in Agadir seit 2005', description: 'Ein Familienbetrieb aus Agadir, spezialisiert auf Kamelritte. Ein Dromedar pro Erwachsenem, keine Shoppingstopps, Essen aus der Familienküche.' },

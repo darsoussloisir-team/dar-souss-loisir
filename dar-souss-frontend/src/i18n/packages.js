@@ -8,7 +8,7 @@ export const PACKAGE_TEXT = {
       shortDesc: 'Une balade à dos de dromadaire autour d’Agadir : village d’Aghroud, forêt d’eucalyptus et embouchure du Souss Massa, puis thé à la menthe au ranch.',
       duration: 'Durée confirmée à la réservation', time: 'Horaire de départ selon la saison',
       includes: [
-        'Prise en charge et retour à l’hôtel (centre-ville et côte d’Agadir uniquement)',
+        'Transport aller-retour depuis les hôtels d’Agadir concernés (centre-ville et côte d’Agadir uniquement)',
         'Guide dromadaire professionnel pendant toute la balade',
         'Un dromadaire par adulte (les enfants de moins de 12 ans partagent avec un parent)',
         'Traversée du village d’Aghroud Bensergao',
@@ -37,7 +37,7 @@ export const PACKAGE_TEXT = {
       shortDesc: 'Ein Kamelritt rund um Agadir: durch das Dorf Aghroud, den Eukalyptuswald und bis zur Mündung des Souss Massa, danach Minztee auf der Ranch.',
       duration: 'Dauer wird bei der Buchung bestätigt', time: 'Abfahrtszeit je nach Jahreszeit',
       includes: [
-        'Abholung und Rückfahrt zum Hotel (nur Agadir-Zentrum und Küste)',
+        'Transport hin und zurück ab den betreffenden Hotels in Agadir (nur Zentrum und Küste von Agadir)',
         'Professioneller Kamelführer während der gesamten Tour',
         'Ein Dromedar pro Erwachsenem (Kinder unter 12 Jahren reiten mit einem Elternteil)',
         'Durchquerung des Dorfes Aghroud Bensergao',
@@ -190,7 +190,7 @@ export const PACKAGE_TEXT = {
         'Nous planifions en fonction de l’heure de départ de votre navire (les formalités portuaires et la circulation ne dépendent pas de nous)',
       ],
       excludes: [
-        'Transfert port–ranch (organisé sur demande — tarif fixe payé sur place, sans commission)',
+        'Taxi aller-retour entre le port d’Agadir et le ranch : 30 € par véhicule, payé directement au chauffeur (non inclus dans le prix de l’excursion)',
       ],
       healthNotes: [
         'Non accessible aux fauteuils roulants',
@@ -215,7 +215,7 @@ export const PACKAGE_TEXT = {
         'Wir planen nach der Abfahrtszeit Ihres Schiffes (Hafenformalitäten und Verkehr liegen außerhalb unseres Einflusses)',
       ],
       excludes: [
-        'Transfer Hafen–Ranch (auf Anfrage organisiert — Festpreis, vor Ort bezahlt, ohne Provision)',
+        'Taxi hin und zurück zwischen dem Hafen von Agadir und der Ranch: 30 € pro Fahrzeug, direkt beim Fahrer zu bezahlen (nicht im Ausflugspreis enthalten)',
       ],
       healthNotes: [
         'Nicht rollstuhlgerecht',
