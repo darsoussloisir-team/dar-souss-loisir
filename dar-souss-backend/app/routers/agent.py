@@ -83,7 +83,7 @@ def build_system_prompt() -> str:
             "1. Camel Ride at Sunset: EUR 25 per adult, EUR 12.50 per child, infants free.\n"
             "2. Camel Ride with Couscous: EUR 30 per adult, EUR 20 per child, infants free.\n"
             "3. Camel Ride with Barbecue: EUR 37 per adult, EUR 25 per child, infants free.\n"
-            "4. Cruise Ship Shore Excursion: EUR 25 per adult, EUR 15 per child; port transfer arranged and paid separately.\n"
+            "4. Cruise Ship Shore Excursion: EUR 25 per adult, EUR 15 per child, infants free. Tea and Moroccan pastries at the ranch (no meal). The round-trip taxi between Agadir port and the ranch is NOT included: EUR 30 per vehicle, paid directly to the driver.\n"
             "Departure times vary with the season and the local sunset; the exact time is confirmed at booking.\n"
             "Contact: +212 615 726 781 (WhatsApp) | darsouss@gmail.com\n"
             "Location: Aghroud Village, Bensergao, Agadir, Morocco.\n"
