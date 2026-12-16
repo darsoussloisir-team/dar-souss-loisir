@@ -84,3 +84,14 @@
   .navbar__burger { display: flex; }
   .navbar__mobile { display: flex; }
 }
+
+/* Over the dark top of the home photo (before scrolling), the menu text is light so it stays readable */
+.navbar:not(.navbar--solid) .navbar__logo-main { color: var(--sand-50); }
+.navbar:not(.navbar--solid) .navbar__logo-sub { color: var(--green-gold); }
+.navbar:not(.navbar--solid) .navbar__link { color: var(--sand-100); }
+.navbar:not(.navbar--solid) .navbar__link:hover,
+.navbar:not(.navbar--solid) .navbar__link--active { color: #fff; }
+.navbar:not(.navbar--solid) .navbar__languages { color: var(--sand-300); }
+.navbar:not(.navbar--solid) .navbar__languages span { color: var(--sand-50); }
+.navbar:not(.navbar--solid) .navbar__languages a:hover { color: #fff; }
+.navbar:not(.navbar--solid) .navbar__burger { color: var(--sand-50); }

@@ -1,20 +1,20 @@
 /* ── Hero ────────────────────────────────────────────────────────────────── */
-.hero { position: relative; height: 100vh; min-height: 680px; display: flex; align-items: flex-end; padding-bottom: clamp(60px,8vw,100px); overflow: hidden; }
+.hero { position: relative; height: 100vh; min-height: 760px; display: flex; align-items: stretch; overflow: hidden; background: var(--brown-900, #1a1208); }
 .hero__bg { position: absolute; inset: 0; }
-.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transform: scale(1.04); transition: transform 8s ease-out; }
+.hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center 0%; transform: scale(1.04); transition: transform 8s ease-out; }
 .hero:hover .hero__img { transform: scale(1); }
-.hero__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,8,.88) 0%, rgba(26,18,8,.4) 45%, rgba(26,18,8,.12) 100%); }
+.hero__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,18,8,.78) 0%, rgba(26,18,8,.5) 34%, rgba(26,18,8,.04) 56%, rgba(26,18,8,.04) 78%, rgba(26,18,8,.55) 100%); }
 .hero__grain { position: absolute; inset: 0; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 200px; pointer-events: none; }
-.hero__content { position: relative; z-index: 1; opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .hero__content--in { opacity: 1; transform: none; }
-.hero__meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+.hero__meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
 .hero__line { height: 1px; width: 36px; background: var(--green-gold); opacity: .8; }
 .hero__meta-text { font-size: 0.65rem; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; color: var(--sand-300); }
-.hero__title { font-size: clamp(3rem,6.5vw,6rem); font-weight: 300; color: var(--sand-50); line-height: 1.05; margin-bottom: 1.25rem; max-width: 680px; }
+.hero__title { font-size: clamp(2.5rem,4.6vw,4.3rem); font-weight: 300; color: var(--sand-50); line-height: 1.05; margin-bottom: 1.25rem; max-width: 680px; }
 .hero__title em { font-style: italic; color: var(--sand-200); }
-.hero__sub { font-size: clamp(.88rem,1.2vw,1rem); color: var(--sand-300); line-height: 1.8; max-width: 480px; margin-bottom: 2.25rem; font-weight: 300; }
-.hero__actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
-.hero__stats { display: flex; align-items: center; gap: 0; }
+.hero__sub { font-size: clamp(.88rem,1.2vw,1rem); color: var(--sand-200); line-height: 1.7; max-width: 520px; margin-bottom: 1.5rem; font-weight: 300; }
+.hero__actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0; }
+.hero__stats { display: flex; align-items: center; gap: 0; margin-top: auto; }
 .hero__stat-wrap { display: flex; align-items: center; }
 .hero__stat { padding: 0 2rem 0 0; display: flex; flex-direction: column; gap: .2rem; }
 .hero__stat:first-child { padding-left: 0; }
@@ -94,3 +94,24 @@
 
 @media (max-width: 960px) { .pkg-grid { grid-template-columns: 1fr; max-width: 460px; } .pkg-card--featured { transform: none; } .story-strip { grid-template-columns: 1fr; } .story-strip__img { height: 320px; } .reviews__grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .hero__stats { flex-wrap: wrap; gap: 1rem; } .hero__stat-div { display: none; } .hero__stat { padding: 0; } .trust__inner { justify-content: flex-start; } .cta-banner__inner { flex-direction: column; align-items: flex-start; } }
+/* Hero on phones: text stays in the upper part, the photo sits lower so the camels are fully visible */
+@media (max-width: 700px) {
+  .hero { height: auto; min-height: max(100svh, 860px); }
+  .hero__bg { background: var(--brown-900, #1a1208); }
+  .hero__img { position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 62%; object-position: center 60%; }
+  .hero__overlay { background: linear-gradient(to bottom, #1a1208 0%, #1a1208 38%, rgba(26,18,8,.9) 43%, rgba(26,18,8,.5) 50%, rgba(26,18,8,.12) 60%, rgba(26,18,8,0) 68%, rgba(26,18,8,0) 84%, rgba(26,18,8,.6) 100%); }
+  .hero__meta { gap: .6rem; }
+  .hero__meta-text { letter-spacing: .16em; }
+  .hero__meta .hero__line:last-child { display: none; }
+  .hero__title { font-size: clamp(2.3rem, 9.5vw, 3rem); margin-bottom: .9rem; }
+  .hero__sub { font-size: .88rem; margin-bottom: 1.25rem; }
+  .hero__actions { gap: .75rem; }
+  .hero__actions .btn-primary, .hero__actions .btn-outline-light { padding: .85rem 1.25rem; font-size: .68rem; }
+}
+
+/* spacing for the hero text (higher specificity than .container) */
+.hero .hero__content { padding-top: clamp(92px, 12vh, 112px); padding-bottom: clamp(22px, 2.6vw, 34px); }
+@media (max-width: 700px) { .hero .hero__content { padding-top: 88px; } }
+
+/* WhatsApp outline button stays readable over the clouds */
+.hero .btn-outline-light { background: rgba(26,18,8,.38); }
